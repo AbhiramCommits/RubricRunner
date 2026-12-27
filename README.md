@@ -46,7 +46,7 @@ writing at scale but cannot hand-wave the audit trail.
                 │ reads the same submissions and prompt registry
 ┌───────────────┴───────────────────────────────────────────────┐
 │ eval/run_eval.py (offline)                                    │
-│  MockProvider → 12 hand-labeled submissions → eval/results/*  │
+│  MockProvider → 12 AI-labeled submissions → eval/results/*    │
 └───────────────────────────────────────────────────────────────┘
 ```
 
@@ -193,7 +193,8 @@ Runtime validation remains authoritative in Pydantic v2.
 ## 4. Results
 
 I produced all figures below with the deterministic `MockProvider` and the
-12 hand-labeled submissions in `eval/data/gold_scores.json`.
+12 reference submissions in `eval/data/gold_scores.json`. An AI model scored those references, not a
+teacher, so the figures show agreement with that model and not grading accuracy.
 
 ### Eval: per-criterion exact and within-1 agreement
 
@@ -276,7 +277,7 @@ git ls-files '*.ts' '*.tsx' | xargs wc -l | tail -1
   sensitivity to prompt detail is engineered, and its agreement numbers should not be read as
   Anthropic/OpenAI performance.
 - **Conservative confidence gate.** The gate flagged 15 of 24 submissions in the demo run and
-  6 of 12 gold essays. That is high recall and low precision (50% of flagged items were genuinely
+  6 of 12 reference essays. That is high recall and low precision (50% of flagged items were genuinely
   off by more than 1 point under v2). In production I would tune on a larger labeled set and add
   teacher dispositions ("agree/disagree with flag") as feedback labels.
 - **Hand-mirrored TypeScript types.** This keeps the web build free of codegen and Python
@@ -288,9 +289,9 @@ git ls-files '*.ts' '*.tsx' | xargs wc -l | tail -1
 - **SSE backed by 0.2 s polling.** The SSE endpoint polls the run row and emits on change. It is
   easy to reason about and survives restarts, but Postgres `LISTEN/NOTIFY` or Redis pub/sub would
   cut the polling traffic.
-- **Small, single-instructor gold set.** Twelve essays labelled by one instructor make the eval
-  directional. Next I would add a second rater, measure inter-rater agreement, and grow the gold
-  set before trusting small differences between prompt versions.
+- **Small reference set, labelled by an AI model.** Twelve essays without any human scores cannot show
+  how well the system grades. Next I would have at least two teachers score a larger set, measure how
+  often they agree, and compare against that.
 - **No authentication/authorization yet.** The demo assumes one trusted instructor. A real
   deployment needs SSO, course-level permissions, and an audit of who published what (the schema
   already stores `published_by` and `created_by`).

@@ -7,7 +7,7 @@
     "Organization",
     "Mechanics"
   ],
-  "labels": "Hand-scored by the course instructor against the four-criterion rubric. Twelve of the twenty-four seeded submissions are labeled.",
+  "labels": "Scored by an AI model against the four-criterion rubric, not by a teacher. Twelve of the twenty-four seeded submissions are labeled.",
   "scores": {
     "S01": {
       "Thesis": 5,
