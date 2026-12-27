@@ -159,7 +159,7 @@ jobs:
           make migrate
           make seed
       - name: Run offline eval
-        run: PYTHONPATH=api python eval/run_eval.py --prompt-versions v1_basic,v2_criterion_anchored
+        run: PYTHONPATH=api api/.venv/bin/python eval/run_eval.py --prompt-versions v1_basic,v2_criterion_anchored
       - name: Upload eval results
         uses: actions/upload-artifact@v4
         with:

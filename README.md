@@ -192,7 +192,7 @@ Runtime validation remains authoritative in Pydantic v2.
 
 ## 4. Results
 
-All figures below were produced by this build with the deterministic `MockProvider` and the
+I produced all figures below with the deterministic `MockProvider` and the
 12 hand-labeled submissions in `eval/data/gold_scores.json`.
 
 ### Eval: per-criterion exact and within-1 agreement
