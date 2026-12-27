@@ -1,0 +1,1241 @@
+{
+  "prompt_version": "v3_stricter_anchors",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "n": 36,
+  "repeats": 3,
+  "criteria": {
+    "Thesis": {
+      "n": 36.0,
+      "exact_match_rate": 0.4167,
+      "within_1_rate": 0.8333,
+      "mae": 0.75
+    },
+    "Evidence": {
+      "n": 36.0,
+      "exact_match_rate": 0.3889,
+      "within_1_rate": 0.7778,
+      "mae": 0.8889
+    },
+    "Organization": {
+      "n": 36.0,
+      "exact_match_rate": 0.4167,
+      "within_1_rate": 1.0,
+      "mae": 0.5833
+    },
+    "Mechanics": {
+      "n": 36.0,
+      "exact_match_rate": 0.6667,
+      "within_1_rate": 1.0,
+      "mae": 0.3333
+    }
+  },
+  "overall_mae": 0.6389,
+  "total_score_mae": 1.2778,
+  "total_score_bias": -0.2222,
+  "pearson_total": 0.9715,
+  "spearman_total": 0.9825,
+  "rubric_adherence_rate": 0.9722,
+  "model_calls": 37,
+  "rejected_outputs": 1,
+  "scores_that_changed_between_repeats": "8 of 48",
+  "flagged": 5.0,
+  "flagged_rate": 0.1389,
+  "flagged_off_by_more_than_1": 0.0,
+  "flagged_precision": 0.0,
+  "p50_seconds": 2.47,
+  "max_seconds": 4.37,
+  "usd_per_submission": 0.000412,
+  "rows": [
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit and previews three reasons: \"American cities should ban private cars from their downtown cores. The change would cut carbon emissions, make streets safer, and hand public space back to the people who actually live and shop there.\" This matches the top anchor for a clear, arguable position with reasons previewed.",
+        "Evidence": "Evidence is specific and mostly explained: \"passenger vehicles account for roughly 58 percent of that total, according to the Environmental Protection Agency,\" the Oslo example (\"removed through-traffic from its center in 2019\"), the fatality statistic (\"about a 90 percent chance of surviving; at 40 miles per hour that chance falls below 20 percent\"), and Madrid's \"double-digit decline in traffic deaths.\" Each is tied back to the claim, though the Oslo and Madrid results are asserted without named sources and the counterargument paragraph offers no evidence for the transit-alternative claim, so it falls just short of the fully consistent top anchor.",
+        "Organization": "All parts are present and linked: an introduction, an environmental paragraph, a safety paragraph that opens with \"Safety follows the same logic,\" a counterargument paragraph (\"Skeptics argue that bans punish workers...\") that gets a direct answer (\"it is an argument for better buses and protected bike lanes\"), and a conclusion returning to \"Downtowns should be places for people.\" The counterargument is answered but does not deepen the case as the top anchor requires, and the transition into the safety paragraph is somewhat mechanical.",
+        "Mechanics": "Prose is clean and varied with precise phrasing: \"Wide arterials designed to move commuters from suburb to office now sit half-empty for most of the day,\" and \"not parking lots with storefronts attached.\" Sentence lengths and structures vary, punctuation is correct, and there are no errors that impede reading."
+      },
+      "needs_review": false,
+      "seconds": 2.913,
+      "cost_usd": 0.000495204,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The opening states a clear, arguable position and previews three reasons: \"a carefully designed ban would reduce emissions, free up valuable land, and make downtown streets safer.\" It also signals the concession-and-rebuttal structure with \"The policy is not costless, but the benefits clearly outweigh the costs.\"",
+        "Evidence": "Several specific examples and named sources appear: \"According to the World Health Organization, road transport contributes roughly 15 percent of global carbon dioxide emissions,\" Barcelona's superblocks with \"a 25 percent reduction in traffic,\" and New York's Broadway closure where \"nearby retail sales rose, according to a study by the city's transportation department.\" Most are tied back to the claim, but some are asserted rather than explained—\"pedestrian zones in Europe consistently report higher foot traffic and higher sales\" carries no source or figure, and the parking-land claim (\"surface parking covers more acreage than offices\") is unsupported. Strong but not consistently sourced and explained, so below the top anchor.",
+        "Organization": "All expected parts are present and linked: an introduction with thesis, body paragraphs on air quality, economics, and equity, two counterarguments that each receive an answer (\"Opponents reply that banning cars hurts small businesses... Yet the evidence points the other way\"; \"The fairest objection is equity... That is why the policy should include accessible permits\"), and a conclusion that reinforces the thesis (\"Cities should not treat streets as storage for private cars\"). Transitions are functional (\"Start with the air,\" \"The economic argument is also stronger than critics admit\") but the paragraphs proceed as parallel points rather than each building on the last, and the counterarguments are rebutted rather than used to strengthen the case, so it falls short of the top anchor.",
+        "Mechanics": "Prose is clean with no notable grammar, spelling, or punctuation errors, and sentence structure varies—short declaratives (\"Start with the air.\") alternate with longer complex sentences (\"When New York closed sections of Broadway to cars, nearby retail sales rose, according to a study by the city's transportation department.\"). Word choice is generally precise (\"starve shops of goods,\" \"streets as storage for private cars\"), though a few phrasings are slightly loose (\"measurable improvements in air quality\"), keeping it just below the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 3.182,
+      "cost_usd": 0.000548604,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"Private cars should be banned from downtown areas. The reasons are simple: cars pollute, they kill people, and they take up space that cities could use far better.\" — a clear, arguable position that previews all three supporting reasons.",
+        "Evidence": "Several specific, named sources and examples: \"According to the EPA, transportation produces about 29 percent of greenhouse gas emissions,\" the 30 mph vs. 15 mph fatality comparison, and \"Cities that have reduced car access, such as Madrid and Milan, have reported fewer serious crashes.\" Each is explained, though the Madrid/Milan claim is unattributed and the parking-lot point (\"If even a fraction of those lots became apartments\") is hypothetical rather than evidenced, so it falls short of the consistent, fully cited top anchor.",
+        "Organization": "All expected parts are present but the structure is explicitly formulaic: \"First, consider pollution,\" \"Second, cars make streets dangerous,\" \"Third, parking wastes land,\" followed by a brief counterargument (\"Some people argue that banning cars is unfair to drivers\") and a short conclusion. The counterargument is answered with safeguards, but paragraphs are listed rather than building on one another.",
+        "Mechanics": "Clean prose with varied sentence length and structure, e.g., \"A ban would not stop every accident, but it would remove the most dangerous vehicles from the busiest blocks.\" No notable grammar or punctuation errors, though word choice is generally plain rather than precise throughout."
+      },
+      "needs_review": false,
+      "seconds": 2.436,
+      "cost_usd": 0.00044366999999999996,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 8.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.8,
+        "Evidence": 0.75,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think a ban is the right choice\" — but the reasons are only loosely gestured at (\"Cars cause pollution and accidents, and downtowns are better when they are built for people\") rather than clearly previewed as the essay's two supporting arguments; the hedge \"should think carefully before\" also softens the claim.",
+        "Evidence": "Several specific supports are named and mostly explained: \"According to the American Lung Association, nearly four in ten Americans live in places with unhealthy air,\" plus \"Cities like Copenhagen have shown that this can work\" and the business claim that \"People who walk stop at more shops.\" The Copenhagen and walkable-shopping points are asserted without data or explanation of how they prove the claim, keeping it below the top anchor.",
+        "Organization": "All expected parts are present and linked: pollution and safety body paragraphs, a counterargument (\"Some people say a ban would hurt businesses\") that gets an answer (\"But stores in walkable areas often do better\"), and a conclusion that reinforces the thesis. The added fairness paragraph is a concession rather than a step that builds on the prior argument, so it falls short of the top anchor.",
+        "Mechanics": "Prose is clean with no noticeable errors and some sentence variety, e.g., \"If cars are banned, people can walk and bike without worrying about being hit.\" Word choice is generally plain (\"A ban could be hard for people who live far away\") rather than precise throughout, so it sits at the fourth anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.468,
+      "cost_usd": 0.00043257,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think cities should ban cars downtown\" — but the reasons are only hinted at in a separate sentence (\"Cars are bad for the environment, and they make the streets dangerous\"), so the thesis is stated without a clear preview of the three body points (pollution, safety, space).",
+        "Evidence": "There is one named source — \"According to the World Health Organization, air pollution causes millions of deaths every year\" — but it is a general statistic not tied to downtown car bans, and the remaining claims are asserted rather than supported (\"If there are no cars, there cannot be car accidents downtown\"; \"Parking lots could become parks or buildings\"). This matches the anchor for one or two lightly explained examples.",
+        "Organization": "All expected parts are present but formulaic: the body is a list marked \"First,\" \"Second,\" \"Third,\" followed by a brief counterargument (\"Some people will say that banning cars is inconvenient\") and a conclusion (\"In conclusion, a car ban downtown has more benefits than problems\").",
+        "Mechanics": "The prose is essentially error-free, but sentences are plain and repetitive, relying on short declaratives such as \"Cars are bad for the environment, and they make the streets dangerous\" and \"This would make downtown nicer and maybe cheaper to live in.\""
+      },
+      "needs_review": true,
+      "seconds": 2.504,
+      "cost_usd": 0.000436686,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The opening states a clear position, \"Downtown areas should ban cars,\" but the preview is only a bare count, \"I have three reasons for this opinion,\" without naming the reasons, so it sits at the vague/no-preview anchor rather than the full thesis anchor.",
+        "Evidence": "Claims are supported only by generic, unsourced assertions such as \"cars release carbon dioxide\" and \"Many people die from car accidents every year,\" with no statistics, named sources, or developed explanation; this is above pure assertion but below the \"one or two examples or statistics, lightly explained\" anchor.",
+        "Organization": "All expected parts appear, but the structure is explicitly formulaic: \"First, cars pollute the air,\" \"Second, cars are dangerous,\" \"Third, there will be more room,\" followed by a brief counterargument (\"Some people might say that driving is convenient\") and a conclusion, matching the 3-point anchor exactly.",
+        "Mechanics": "The prose is essentially error-free but consists almost entirely of short, plain declaratives such as \"This is bad for climate change\" and \"With no cars, walking will be safe,\" fitting the \"few errors, but plain and repetitive sentences\" anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.238,
+      "cost_usd": 0.00039738599999999995,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.7,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening \"Downtown should ban cars\" states a clear position, but the follow-up \"Cars are bad and they cause problems\" is vague and previews no specific reasons, matching the 3-point anchor: \"A position is stated but vague, or no reasons are previewed.\"",
+        "Evidence": "Support is limited to one personal anecdote (\"I saw a car almost hit someone downtown\") and unsupported assertions like \"cars cause global warming\" and \"the air smells.\" This falls between the 0-point anchor (\"Claims are asserted with no evidence\") and the 5-point anchor (\"One or two examples or statistics, lightly explained\"), since the single example is not explained.",
+        "Organization": "All expected parts appear—position, two body points marked \"First\" and \"Second,\" a counterargument (\"Some people like cars because they are fast\"), and a conclusion—but the structure is a formulaic list, matching the 3-point anchor: \"All expected parts are there, but formulaic: a list of points (First, Second, Third) and a brief counterargument.\" The counterargument is not answered beyond \"But walking is also good exercise\" and \"maybe not.\"",
+        "Mechanics": "Sentences are grammatically clean but almost entirely short and repetitive (\"Cars are bad and they cause problems.\" \"Also cars cause global warming.\" \"It is safer for walking.\"), matching the 2-point anchor: \"Several errors, or almost only short, repeated sentence patterns.\""
+      },
+      "needs_review": false,
+      "seconds": 2.281,
+      "cost_usd": 0.00042303599999999995,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"Cars should be banned downtown. It is a good idea for the city.\" states a clear position, but the second sentence is filler and no reasons are previewed, matching the anchor for \"A position is stated but vague, or no reasons are previewed.\"",
+        "Evidence": "Claims are asserted with only generic, unsupported reasoning: \"cars are polluting the air,\" \"Cars hit people,\" and \"Parking lots are a waste.\" No statistics, named cities, or sources appear, so it falls below the 5-point anchor requiring \"One or two examples or statistics, lightly explained.\"",
+        "Organization": "All expected parts are present but formulaic: \"First,\" \"Second,\" \"Third,\" a brief counterargument (\"Some people need cars but they can take the bus\"), and a conclusion (\"In conclusion I think banning cars is good\"). This matches the anchor describing \"a list of points (First, Second, Third) and a brief counterargument.\"",
+        "Mechanics": "There is a subject-verb agreement error (\"If there is no cars downtown\") and the prose is almost entirely short, repeated sentence patterns (\"This is good for health.\" \"Cars hit people.\" \"We can build houses.\"), matching \"Several errors, or almost only short, repeated sentence patterns.\""
+      },
+      "needs_review": false,
+      "seconds": 2.279,
+      "cost_usd": 0.000415236,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 0.0,
+        "Organization": 0.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.9,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"We should ban them downtown so people can walk safely\" states a clear position, but the reasons (pollution, accidents, safety) are only loosely gestured at rather than previewed as an organized argument, and the closing \"That is my opinion\" undercuts the arguable framing.",
+        "Evidence": "\"They pollute and cause accidents\" is a bare assertion with no example, statistic, city case, or source; nothing is explained or substantiated.",
+        "Organization": "The whole submission is four sentences with no introduction-body-conclusion structure, no paragraphing, and no counterargument at all; it reads as a single undeveloped assertion.",
+        "Mechanics": "Sentences are grammatically clean, but they are almost all short and repetitive (\"Cars are bad for the city. They pollute and cause accidents.\"), matching the anchor for \"almost only short, repeated sentence patterns.\""
+      },
+      "needs_review": false,
+      "seconds": 2.106,
+      "cost_usd": 0.000367002,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.97,
+        "Evidence": 0.95,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The essay argues \"Basketball is the best sport in the world,\" which takes no position on whether cities should ban private cars downtown; it is entirely off-prompt, so there is no thesis on the assigned question.",
+        "Evidence": "No evidence relevant to the prompt appears; the only support offered is off-topic and vague, e.g. \"According to sports reporters, the Lakers have won many championships over the years,\" with no statistics, examples, or sources about downtown traffic, emissions, or business impacts.",
+        "Organization": "There is a recognizable intro-body-conclusion shape and a brief counterargument (\"Some people prefer football, but basketball is better\"), but the required parts for this prompt—a position on car bans and a rebuttal to it—are missing, matching the anchor for \"parts are missing.\"",
+        "Mechanics": "Sentences are grammatically clean but almost uniformly short and simple, e.g. \"I like basketball because it is fast and exciting\" and \"The games are fun to watch with friends and family,\" fitting the anchor for \"almost only short, repeated sentence patterns.\""
+      },
+      "needs_review": false,
+      "seconds": 2.231,
+      "cost_usd": 0.000383286,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.75,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"Downtown should ban private cars. This would help the environment and make the city safer.\" states a clear position and previews two reasons (environment, safety), matching the top anchor.",
+        "Evidence": "Claims rest on vague gestures like \"According to some studies, cars cause a lot of pollution\" and \"Pedestrians can get hit\" — no named source, statistic, or concrete example, so it falls below the 5-point anchor of \"one or two examples or statistics, lightly explained.\"",
+        "Organization": "All expected parts appear — position, two body points, a counterargument (\"However, some people need their cars\"), and a conclusion — but the counterargument is only listed (\"allow disabled people to drive. Delivery trucks also need to come\") without being answered, fitting the formulaic 3-point anchor.",
+        "Mechanics": "Prose is clean with no real errors, but sentences are short and repetitive (\"The air downtown is not good. If we ban cars, people will breathe better.\"), matching \"Few errors, but plain and repetitive sentences.\""
+      },
+      "needs_review": false,
+      "seconds": 2.178,
+      "cost_usd": 0.00039153599999999995,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The opening states a clear position and previews the three reasons: \"Downtowns should ban private cars, and the sooner the better. The policy is popular, practical, and proven.\" The preview is terse and the three adjectives map only loosely onto the body (air quality, safety, business/equity), but the position and reasons are both present.",
+        "Evidence": "Named sources and statistics appear throughout and are usually tied back to the claim: \"over 300 European cities have restricted cars in their centers, and many have seen nitrogen dioxide drop by 20 to 30 percent,\" the WHO traffic-fatality figure, the 30-vs-20 mph fatality comparison, and the New York pedestrian-zone retail study. Each is followed by an explanatory sentence (\"These results matter because downtown air pollution is concentrated where people walk\"). It falls short of 10 because the \"popular\" claim in the thesis is never evidenced, and the equity paragraph offers remedies rather than data.",
+        "Organization": "All expected parts are present and developed: air quality, safety, a counterargument paragraph that answers both the business and equity objections (\"The business objection is weaker than it sounds... The equity objection is stronger\"), and a conclusion that restates the thesis with a condition. Transitions are mostly implicit rather than building paragraph on paragraph, and the concession at the end slightly qualifies rather than strengthens the case, so 4 rather than 5.",
+        "Mechanics": "Prose is clean with varied sentence length and structure, e.g. the short punchy \"Speed is the key variable\" set against longer analytical sentences, and the closing metaphor \"A city is not a highway with buildings attached.\" Word choice is generally precise, though a few phrasings are slightly loose (\"removes the risk almost entirely,\" \"phases enforcement honestly\"), keeping it below the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 3.221,
+      "cost_usd": 0.00049587,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit and previews three reasons: \"American cities should ban private cars from their downtown cores. The change would cut carbon emissions, make streets safer, and hand public space back to the people who actually live and shop there.\" This matches the top anchor for a clear, arguable position with reasons previewed.",
+        "Evidence": "The essay uses several specific, named sources and statistics, each tied back to a claim: \"passenger vehicles account for roughly 58 percent of that total, according to the Environmental Protection Agency,\" \"When Oslo removed through-traffic from its center in 2019, the city recorded a measurable drop in local air pollution,\" and the 20 mph/40 mph fatality figures plus \"Madrid's central car restrictions were associated with a double-digit decline in traffic deaths.\" Explanation is present but occasionally thin (e.g., the Oslo and Madrid results are asserted without detail on how they were measured), so it sits just below the top anchor.",
+        "Organization": "All parts are present and linked: an introduction, environmental and safety body paragraphs, a counterargument paragraph (\"Skeptics argue that bans punish workers who cannot afford to live downtown\") that receives a direct answer (\"it is an argument for better buses and protected bike lanes\"), and a conclusion that returns to the thesis. The paragraphs are logically ordered but do not strongly build on one another, and the counterargument is answered rather than used to strengthen the case, so it fits the 4-point anchor.",
+        "Mechanics": "Prose is clean and varied, with precise phrasing such as \"parking lots with storefronts attached\" and \"a decision about what a city is for,\" alongside varied sentence structures (\"Fewer cars means slower speeds, fewer blind corners, and fewer fatal collisions\"). No grammatical or punctuation errors are evident."
+      },
+      "needs_review": false,
+      "seconds": 2.699,
+      "cost_usd": 0.000461004,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The opening states a clear, arguable position and previews three reasons: \"a carefully designed ban would reduce emissions, free up valuable land, and make downtown streets safer.\" It also signals the concession-and-rebuttal structure with \"The policy is not costless, but the benefits clearly outweigh the costs.\"",
+        "Evidence": "Several specific examples and named sources appear: \"According to the World Health Organization, road transport contributes roughly 15 percent of global carbon dioxide emissions,\" Barcelona's superblocks with \"a 25 percent reduction in traffic,\" and New York's Broadway closure where \"nearby retail sales rose, according to a study by the city's transportation department.\" Most are tied back to the claim, but some are asserted rather than explained—e.g., \"pedestrian zones in Europe consistently report higher foot traffic and higher sales\" carries no source or figure, and the parking-land claim (\"surface parking covers more acreage than offices\") is unsupported. Strong but not consistently sourced or explained, so below the top anchor.",
+        "Organization": "All expected parts are present and linked: an intro with thesis, body paragraphs on air, economics, and a counterargument (\"Opponents reply that banning cars hurts small businesses\") that gets an answer (\"Yet the evidence points the other way\"), a second objection on equity with a policy response, and a conclusion reinforcing the thesis (\"Cities should not treat streets as storage for private cars\"). Transitions like \"Start with the air\" and \"The economic argument is also stronger than critics admit\" connect paragraphs, but the equity paragraph is handled briefly and the counterargument rebuttal relies on a general claim rather than deepening the case, so it falls short of the top anchor.",
+        "Mechanics": "Prose is clean with no notable grammar or punctuation errors and some sentence variety, e.g., the short punchy \"Start with the air.\" followed by longer analytical sentences. Word choice is generally precise (\"starve shops of goods,\" \"phased timeline\"), though a few constructions are slightly loose (\"a much larger share of the nitrogen dioxide that concentrates on city blocks\"), keeping it just below the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 3.097,
+      "cost_usd": 0.0005246039999999999,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The opening states a clear position and previews all three reasons: \"Private cars should be banned from downtown areas. The reasons are simple: cars pollute, they kill people, and they take up space that cities could use far better.\"",
+        "Evidence": "Several specific sources and examples are given and mostly explained, e.g. \"According to the EPA, transportation produces about 29 percent of greenhouse gas emissions\" and \"Cities that have reduced car access, such as Madrid and Milan, have reported fewer serious crashes.\" However, some claims are asserted without support, such as the fatality comparison at \"30 miles per hour\" versus \"15 miles per hour,\" and the parking-lot tax claim is not evidenced, so it falls short of the consistent, fully explained evidence at the top anchor.",
+        "Organization": "All expected parts are present but the structure is explicitly formulaic: \"First, consider pollution,\" \"Second, cars make streets dangerous,\" \"Third, parking wastes land,\" followed by a brief counterargument (\"Some people argue that banning cars is unfair\") and a conclusion. The counterargument is answered with safeguards, but paragraphs do not build on one another.",
+        "Mechanics": "Prose is clean with varied sentence length and structure, e.g. \"A ban would not stop every accident, but it would remove the most dangerous vehicles from the busiest blocks.\" Word choice is generally clear but occasionally plain (\"The reasons are simple\"), so it does not reach the precise, polished prose of the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.308,
+      "cost_usd": 0.00043286999999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.8,
+        "Evidence": 0.75,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think a ban is the right choice\" — but the preview is vague and general: \"Cars cause pollution and accidents, and downtowns are better when they are built for people.\" It hedges with \"should think carefully before banning cars,\" and the reasons are not clearly enumerated as a roadmap.",
+        "Evidence": "There are several specific supports — \"nearly four in ten Americans live in places with unhealthy air\" attributed to the American Lung Association, and \"Cities like Copenhagen have shown that this can work\" — but the Copenhagen example is asserted without detail, and the business claim (\"People who walk stop at more shops\") is unsupported. Evidence is present but only lightly explained.",
+        "Organization": "All expected parts appear and are linked: pollution and safety paragraphs, a counterargument (\"Some people say a ban would hurt businesses\") that gets an answer (\"stores in walkable areas often do better\"), a fairness concession, and a conclusion that \"would improve air quality and safety.\" The structure is clear but somewhat formulaic rather than each paragraph building on the last.",
+        "Mechanics": "Prose is clean with no notable errors and some sentence variety, e.g., \"If cars are banned, people can walk and bike without worrying about being hit.\" Word choice is generally plain (\"Cars cause pollution and accidents\"), so it falls short of the precise, varied prose required for the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.489,
+      "cost_usd": 0.00042176999999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think cities should ban cars downtown\" — but the preview is thin and vague: \"Cars are bad for the environment, and they make the streets dangerous.\" It names two reasons loosely without framing an argument, and the third reason (space) appears only later, so the thesis sits between the 3 and 5 anchors.",
+        "Evidence": "There is one named source — \"According to the World Health Organization, air pollution causes millions of deaths every year\" — but it is a general statistic about air pollution, not tied specifically to downtown car bans. The remaining claims are asserted rather than supported: \"If there are no cars, there cannot be car accidents downtown\" and \"Parking lots could become parks or buildings\" offer no examples or data.",
+        "Organization": "All expected parts are present but formulaic, matching the 3 anchor exactly: a list marked \"First,\" \"Second,\" \"Third,\" a brief counterargument (\"Some people will say that banning cars is inconvenient\"), and a conclusion. The counterargument gets a quick answer (\"the city can add more buses and bike lanes\") but is not developed, and paragraphs do not build on one another.",
+        "Mechanics": "The prose is essentially error-free, but sentences are short and repetitive, relying on the same subject-verb-object pattern (\"Cars are bad for the environment, and they make the streets dangerous\"; \"This would make downtown nicer and maybe cheaper to live in\"). That fits the 3 anchor: \"Few errors, but plain and repetitive sentences.\""
+      },
+      "needs_review": true,
+      "seconds": 2.743,
+      "cost_usd": 0.00047388599999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"Downtown areas should ban cars. I have three reasons for this opinion.\" The position is clear, but the thesis does not preview what the reasons are—it only announces that three exist, which matches the anchor for a stated position with no reasons previewed.",
+        "Evidence": "Claims are asserted with only generic, unsupported support: \"It is a fact that cars release carbon dioxide\" and \"Many people die from car accidents every year\" give no statistics, sources, or named examples, and the reasoning is a single sentence per claim. This sits between the 0 anchor (no evidence) and the 5 anchor (one or two lightly explained examples).",
+        "Organization": "All expected parts are present but formulaic: \"First, cars pollute the air,\" \"Second, cars are dangerous,\" \"Third, there will be more room,\" followed by a brief counterargument (\"Some people might say that driving is convenient\") and a conclusion. This matches the 3 anchor exactly.",
+        "Mechanics": "The prose is essentially error-free (\"Parking lots take up space. We could use the space for houses or stores.\"), but sentences are short and repetitive, with almost every paragraph following the same claim-then-one-sentence pattern. This fits the 3 anchor: few errors but plain, repetitive sentences."
+      },
+      "needs_review": false,
+      "seconds": 2.305,
+      "cost_usd": 0.00044058599999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"Downtown should ban cars\" — but the follow-up \"Cars are bad and they cause problems\" is vague and previews no specific reasons, matching the anchor for a stated but vague position with no reasons previewed.",
+        "Evidence": "Claims are mostly asserted (\"cars pollute the air and this is bad for people\"; \"Also cars cause global warming\") with only one lightly explained personal example, \"I saw a car almost hit someone downtown,\" which falls between the 0 and 5 anchors.",
+        "Organization": "All expected parts appear — introduction, two body points marked \"First\" and \"Second,\" a brief counterargument (\"Some people like cars because they are fast\"), and a conclusion — but the structure is formulaic and the counterargument gets only a glancing reply (\"maybe not\").",
+        "Mechanics": "Sentences are almost entirely short and repetitive (\"Cars are bad and they cause problems\"; \"It is safer for walking\"), with a comma splice in \"First cars pollute the air and this is bad for people,\" matching the anchor for repeated short sentence patterns."
+      },
+      "needs_review": false,
+      "seconds": 2.41,
+      "cost_usd": 0.00040983599999999996,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"Cars should be banned downtown. It is a good idea for the city.\" states a clear position, but the second sentence adds nothing and no reasons are previewed in the introduction; the reasons only appear later as \"First, cars are polluting the air.\" This matches the anchor for a position stated but vague or without previewed reasons.",
+        "Evidence": "Claims are asserted with essentially no supporting evidence: \"Cars hit people. With no cars people can walk.\" and \"Parking lots are a waste. We can build houses.\" No statistics, named cities, or sources appear, so the essay falls below the 5-point anchor of \"one or two examples or statistics, lightly explained.\"",
+        "Organization": "All expected parts are present but formulaic: the body is a list marked \"First,\" \"Second,\" \"Third,\" the counterargument is a single brief sentence (\"Some people need cars but they can take the bus.\"), and the conclusion simply restates \"In conclusion I think banning cars is good.\" This matches the 3-point anchor exactly.",
+        "Mechanics": "There is a grammatical error in \"If there is no cars downtown,\" and the prose is almost entirely short, repeated sentence patterns (\"Cars hit people. With no cars people can walk.\" / \"Parking lots are a waste. We can build houses.\"), matching the anchor for several errors or almost only short, repeated sentences."
+      },
+      "needs_review": false,
+      "seconds": 2.475,
+      "cost_usd": 0.000422436,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.9,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"We should ban them downtown so people can walk safely\" states a clear position, but the reasons (pollution, accidents, safety) are only loosely gestured at rather than previewed as an organized argument, and the closing \"That is my opinion\" undercuts the arguable framing.",
+        "Evidence": "\"They pollute and cause accidents\" is a bare assertion with no example, statistic, city case, or source; nothing is offered to show how the claim is true.",
+        "Organization": "The four sentences give a rough order (problem, position, reason), but there are no body paragraphs, no counterargument, and no conclusion that reinforces the thesis.",
+        "Mechanics": "Sentences are grammatically clean, but the prose is \"Cars are bad for the city. They pollute and cause accidents.\" — almost entirely short, repeated declarative patterns with no variety."
+      },
+      "needs_review": false,
+      "seconds": 2.252,
+      "cost_usd": 0.00036880199999999994,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.97,
+        "Evidence": 0.95,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The essay argues \"Basketball is the best sport in the world,\" which takes no position on whether cities should ban private cars downtown; it is entirely off-topic, so there is no thesis on the prompt.",
+        "Evidence": "No evidence addresses the prompt; the only support offered is off-topic and vague, e.g. \"According to sports reporters, the Lakers have won many championships over the years,\" with no relevant examples, statistics, or sources about downtown car bans.",
+        "Organization": "There is a recognizable essay shape—introduction, body paragraphs, a brief counterargument (\"Some people prefer football, but basketball is better\"), and a conclusion—but the content is unrelated to the prompt and the parts are thin and undeveloped.",
+        "Mechanics": "The prose is largely error-free, but sentences are plain and repetitive, e.g. \"I like basketball because it is fast and exciting\" and \"The games are fun to watch with friends and family,\" with little variety in length or structure."
+      },
+      "needs_review": false,
+      "seconds": 2.138,
+      "cost_usd": 0.000368886,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"Downtown should ban private cars. This would help the environment and make the city safer.\" states a clear position and previews two reasons, matching the top anchor.",
+        "Evidence": "\"According to some studies, cars cause a lot of pollution\" and \"Pedestrians can get hit\" are vague, unnamed claims with no statistics or specific examples; the evidence is asserted rather than explained, sitting between the 0 and 5 anchors.",
+        "Organization": "All expected parts appear—position, two body points, a counterargument (\"However, some people need their cars\"), and a conclusion—but the structure is formulaic and the counterargument is only briefly acknowledged rather than answered.",
+        "Mechanics": "The prose is clean with no notable errors, but sentences are short and repetitive (\"The air downtown is not good. If we ban cars, people will breathe better.\"), matching the plain-and-repetitive anchor."
+      },
+      "needs_review": true,
+      "seconds": 2.086,
+      "cost_usd": 0.00037233599999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.8,
+        "Organization": 0.8,
+        "Mechanics": 0.75
+      },
+      "justification": {
+        "Thesis": "\"Downtowns should ban private cars, and the sooner the better. The policy is popular, practical, and proven.\" — a clear, arguable position that previews the reasons (popularity, practicality, evidence of results) developed in the body.",
+        "Evidence": "Named sources and statistics are consistently explained: \"over 300 European cities have restricted cars in their centers, and many have seen nitrogen dioxide drop by 20 to 30 percent,\" \"car traffic in the center fell by roughly 45 percent,\" WHO fatality figures, the 30-vs-20 mph risk ratio, and a \"study of pedestrian zones in New York\" showing retail sales rose. Each is tied to the claim (\"These results matter because downtown air pollution is concentrated where people walk\"). Slightly short of top marks because the New York study and the Clean Cities figures are asserted without dates or links, and the equity claim is supported only by reasoning.",
+        "Organization": "All parts are present and linked: air quality, then \"Safety is the second argument,\" then \"Critics respond that bans hurt workers and businesses\" with a two-part rebuttal (\"The business objection is weaker than it sounds... The equity objection is stronger\"), and a conclusion that reinforces the thesis with a condition (\"provided the city builds transit first\"). The counterargument is answered rather than used to sharpen the case, and the \"second argument\" numbering is mildly formulaic, so it sits at the 4 anchor.",
+        "Mechanics": "Clean, varied prose with precise phrasing: \"A city is not a highway with buildings attached,\" \"a pedestrian struck at 30 miles per hour is more than five times as likely to die as one struck at 20,\" and \"phases enforcement honestly.\" Sentence lengths vary and there are no grammatical or punctuation errors."
+      },
+      "needs_review": false,
+      "seconds": 3.055,
+      "cost_usd": 0.00047726999999999996,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit and previews three reasons: \"American cities should ban private cars from their downtown cores. The change would cut carbon emissions, make streets safer, and hand public space back to the people who actually live and shop there.\" This matches the top anchor for a clear, arguable position with reasons previewed.",
+        "Evidence": "The essay uses several specific, named sources and statistics: \"passenger vehicles account for roughly 58 percent of that total, according to the Environmental Protection Agency,\" \"When Oslo removed through-traffic from its center in 2019,\" the 20 mph vs. 40 mph survival figures, and \"Madrid's central car restrictions were associated with a double-digit decline in traffic deaths.\" Each is tied back to the claim, though the Oslo and Madrid results are asserted rather than sourced, and the safety statistic is unattributed, so it falls just short of the fully cited top anchor.",
+        "Organization": "All parts are present and linked: an introduction, environmental and safety body paragraphs, a counterargument paragraph (\"Skeptics argue that bans punish workers who cannot afford to live downtown\") that receives a direct answer (\"it is an argument for better buses and protected bike lanes\"), and a conclusion that returns to the thesis. Transitions like \"The environmental case is the strongest\" and \"Safety follows the same logic\" connect paragraphs, but the counterargument is handled briefly rather than deepening the case, so it sits at the 4-point anchor.",
+        "Mechanics": "Prose is clean and varied, with no grammatical or punctuation errors and precise phrasing such as \"parking lots with storefronts attached\" and \"a decision about what a city is for.\" Sentence lengths and structures vary throughout, matching the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.835,
+      "cost_usd": 0.00037794,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The opening states a clear, arguable position and previews three reasons: \"a carefully designed ban would reduce emissions, free up valuable land, and make downtown streets safer.\" It also signals the concession-and-rebuttal structure with \"The policy is not costless, but the benefits clearly outweigh the costs.\"",
+        "Evidence": "Several specific examples and named sources appear: \"According to the World Health Organization, road transport contributes roughly 15 percent of global carbon dioxide emissions,\" Barcelona's superblocks with \"a 25 percent reduction in traffic,\" and New York's Broadway closure where \"nearby retail sales rose, according to a study by the city's transportation department.\" Explanation is present but sometimes thin—the Barcelona and Broadway results are asserted as analogous to a downtown ban without unpacking the mechanism, and the European pedestrian-zone claim (\"consistently report higher foot traffic and higher sales\") is unsourced.",
+        "Organization": "All parts are present and linked: air quality, then economics (\"The economic argument is also stronger than critics admit\"), then a counterargument answered directly (\"Opponents reply that banning cars hurts small businesses... Yet the evidence points the other way\"), then a second objection on equity with a policy remedy, and a conclusion that reinforces the thesis. The paragraphs are well developed but proceed as parallel points rather than each building on the last, and the counterargument is answered rather than used to strengthen the case, so it falls short of the top anchor.",
+        "Mechanics": "Prose is clean with varied sentence length and structure, e.g., the short emphatic \"Start with the air.\" followed by longer analytical sentences, and no grammatical or spelling errors. Word choice is generally precise (\"surface parking covers more acreage than offices\") but occasionally plain or slightly loose (\"starve shops of goods\"), so it does not reach the top anchor's \"precise word choice throughout.\""
+      },
+      "needs_review": false,
+      "seconds": 3.776,
+      "cost_usd": 0.00041574,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"Private cars should be banned from downtown areas. The reasons are simple: cars pollute, they kill people, and they take up space that cities could use far better.\" — a clear, arguable position that previews all three supporting reasons.",
+        "Evidence": "Several specific, named sources and statistics are given — \"According to the EPA, transportation produces about 29 percent of greenhouse gas emissions,\" the 30 mph vs. 15 mph fatality comparison, and \"Madrid and Milan, have reported fewer serious crashes\" — and each is tied back to the claim. However, the parking-land point (\"Downtown parking lots produce little tax revenue\") is asserted without data, and the crash and emissions figures are not fully explained or cited, so it falls short of the consistent, fully explained evidence at the top anchor.",
+        "Organization": "All expected parts are present, but the structure is explicitly formulaic: \"First, consider pollution,\" \"Second, cars make streets dangerous,\" \"Third, parking wastes land,\" followed by a brief \"Some people argue that banning cars is unfair\" paragraph and a conclusion. The counterargument is answered with safeguards, but paragraphs are listed rather than building on one another.",
+        "Mechanics": "Prose is clean with no notable errors and some sentence variety, e.g., \"A ban would not stop every accident, but it would remove the most dangerous vehicles from the busiest blocks.\" Word choice is generally clear but occasionally plain (\"The reasons are simple\"), so it does not reach the precise, varied prose of the top anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.515,
+      "cost_usd": 0.00035859,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 8.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.8,
+        "Evidence": 0.75,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think a ban is the right choice\" — but the preview is thin and hedged (\"Cities should think carefully before banning cars downtown\"), and the reasons (\"Cars cause pollution and accidents\") are only loosely signaled rather than clearly laid out as a roadmap.",
+        "Evidence": "Several specific supports appear: the American Lung Association statistic (\"nearly four in ten Americans live in places with unhealthy air\"), the Copenhagen example, and the claim that \"People who walk stop at more shops.\" Most are explained in a sentence or two, but the Copenhagen and walkable-shopping claims are asserted without data or citation, so it falls short of the consistent, well-explained evidence anchor.",
+        "Organization": "All expected parts are present and linked: pollution and safety body paragraphs, a counterargument (\"Some people say a ban would hurt businesses\") that gets an answer (\"stores in walkable areas often do better\"), an added fairness paragraph, and a conclusion that \"would improve air quality and safety.\" The structure is clear but somewhat formulaic (\"One reason is...\", \"Another reason is...\") rather than each paragraph building on the last.",
+        "Mechanics": "Prose is clean with no notable grammar or punctuation errors and some sentence variety, e.g., \"If cars are banned, people can walk and bike without worrying about being hit.\" Word choice is generally plain (\"Cars cause pollution and accidents\") rather than precise throughout, so it sits at the clean-with-variety anchor."
+      },
+      "needs_review": false,
+      "seconds": 2.506,
+      "cost_usd": 0.00036510599999999997,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"I think cities should ban cars downtown\" — but the reasons are only hinted at in a separate sentence (\"Cars are bad for the environment, and they make the streets dangerous\"), so the thesis is stated without a clear preview of the three body points; this matches the anchor for \"A position is stated but vague, or no reasons are previewed.\"",
+        "Evidence": "There is one named source — \"According to the World Health Organization, air pollution causes millions of deaths every year\" — but it is a general statistic not tied to downtown car bans, and the remaining claims are asserted rather than supported (\"If there are no cars, there cannot be car accidents downtown\"; \"Parking lots could become parks or buildings\"). This fits \"One or two examples or statistics, lightly explained.\"",
+        "Organization": "All expected parts are present — introduction, three body paragraphs marked \"First,\" \"Second,\" \"Third,\" a counterargument (\"Some people will say that banning cars is inconvenient\"), and a conclusion — but the structure is formulaic and the counterargument is answered only briefly (\"the city can add more buses and bike lanes\"). This matches the anchor describing \"a list of points (First, Second, Third) and a brief counterargument.\"",
+        "Mechanics": "The prose is essentially error-free, but sentences are short and repetitive, e.g., \"Cars are bad for the environment, and they make the streets dangerous\" and \"This would make downtown nicer and maybe cheaper to live in.\" This fits \"Few errors, but plain and repetitive sentences\" rather than the variety required for 4."
+      },
+      "needs_review": true,
+      "seconds": 2.68,
+      "cost_usd": 0.00038280599999999997,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a clear position — \"Downtown areas should ban cars\" — but the preview is only a bare count, \"I have three reasons for this opinion,\" with no reasons named, so it sits at the vague/no-preview anchor rather than the full thesis anchor.",
+        "Evidence": "Claims are asserted with only generic, unsupported statements such as \"cars release carbon dioxide\" and \"Many people die from car accidents every year\"; no statistics, named sources, or specific examples are given, and the reasoning is a single sentence per point (\"With no cars, walking will be safe\").",
+        "Organization": "All expected parts are present — introduction, three body paragraphs marked \"First,\" \"Second,\" \"Third,\" a counterargument (\"Some people might say that driving is convenient\"), and a conclusion — but the structure is formulaic and the rebuttal is a single undeveloped line (\"So the problems are not big\").",
+        "Mechanics": "The prose is largely error-free but consists almost entirely of short, repeated sentence patterns (\"Cars pollute the air. It is a fact that cars release carbon dioxide. This is bad for climate change.\"), matching the anchor for almost only short, repeated sentences."
+      },
+      "needs_review": false,
+      "seconds": 2.53,
+      "cost_usd": 0.00032730599999999997,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 2,
+      "rejections": [
+        "Missing criteria: ['Evidence', 'Mechanics', 'Organization']"
+      ],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.8,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The opening states a position — \"Downtown should ban cars\" — but it is vague and previews no reasons; the follow-up \"Cars are bad and they cause problems\" is a topic summary rather than a roadmap of arguments.",
+        "Evidence": "Claims are mostly asserted without support: \"cars pollute the air and this is bad for people\" and \"cars cause global warming\" cite no data or sources. The only concrete example is anecdotal — \"I saw a car almost hit someone downtown\" — and it is not explained beyond \"this would not happen.\"",
+        "Organization": "All expected parts are present but formulaic: \"First cars pollute the air,\" \"Second cars hit people,\" a brief counterargument (\"Some people like cars because they are fast\"), and a closing paragraph that restates \"the city should ban cars.\" The counterargument is raised but only weakly answered with \"walking is also good exercise\" and \"maybe not.\"",
+        "Mechanics": "Sentences are grammatically clean but almost entirely short and repetitive, e.g., \"Cars are bad and they cause problems\" and \"It is safer for walking,\" with no variety in length or structure and imprecise wording like \"nicer and cleaner.\""
+      },
+      "needs_review": true,
+      "seconds": 4.366,
+      "cost_usd": 0.000663228,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"Cars should be banned downtown. It is a good idea for the city.\" states a clear position, but the second sentence adds nothing and no reasons are previewed in the opening.",
+        "Evidence": "Claims are asserted with only generic, unsupported reasoning: \"cars are polluting the air,\" \"Cars hit people,\" and \"Parking lots are a waste.\" No examples, statistics, or named sources appear.",
+        "Organization": "All expected parts are present but formulaic: \"First,\" \"Second,\" \"Third,\" a brief counterargument (\"Some people need cars but they can take the bus\"), and a conclusion (\"In conclusion I think banning cars is good\").",
+        "Mechanics": "There is a grammatical error (\"If there is no cars downtown\") and the prose is almost entirely short, repeated sentence patterns such as \"This is good for health\" and \"With no cars people can walk.\""
+      },
+      "needs_review": false,
+      "seconds": 1.951,
+      "cost_usd": 0.000289572,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.9,
+        "Organization": 0.8,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"We should ban them downtown so people can walk safely\" states a clear position, but the reasons (pollution, accidents, safety) are only loosely gestured at rather than previewed as an organized argument, and the closing \"That is my opinion\" undercuts the arguable framing.",
+        "Evidence": "\"They pollute and cause accidents\" is a bare assertion with no example, statistic, city case, or source; nothing is offered to show how or how much cars harm downtowns.",
+        "Organization": "The four sentences give a rough order (claim, reasons, position), but the essay is one sentence long in substance, with no body paragraphs, no counterargument, and no developed conclusion.",
+        "Mechanics": "Sentences are grammatically clean, but the prose is \"Cars are bad for the city. They pollute and cause accidents.\" — almost entirely short, repeated declarative patterns with no variety or precise word choice."
+      },
+      "needs_review": false,
+      "seconds": 2.221,
+      "cost_usd": 0.000307338,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.97,
+        "Evidence": 0.95,
+        "Organization": 0.85,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "The essay argues \"Basketball is the best sport in the world,\" which takes no position on whether cities should ban private cars downtown; it is entirely off-topic, so there is no thesis addressing the prompt.",
+        "Evidence": "No evidence relevant to the prompt appears; claims like \"the Lakers have won many championships\" and \"A basketball game only takes two hours\" are unsupported assertions about an unrelated topic, with only a vague \"According to sports reporters.\"",
+        "Organization": "There is a recognizable intro-body-conclusion shape and a brief counterargument (\"Some people prefer football, but basketball is better\"), but the required parts for this prompt—a position on car bans and a developed counterargument—are missing, matching the anchor for \"parts are missing.\"",
+        "Mechanics": "The prose is largely error-free (\"Players can score a lot of points and the crowd gets loud\"), but sentences are short and repetitive, matching \"Few errors, but plain and repetitive sentences.\""
+      },
+      "needs_review": false,
+      "seconds": 2.077,
+      "cost_usd": 0.000291822,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 2.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.85,
+        "Evidence": 0.8,
+        "Organization": 0.75,
+        "Mechanics": 0.8
+      },
+      "justification": {
+        "Thesis": "\"Downtown should ban private cars. This would help the environment and make the city safer.\" states a clear, arguable position and previews two reasons (environment, safety).",
+        "Evidence": "Claims rest on vague gestures like \"According to some studies, cars cause a lot of pollution\" and \"Pedestrians can get hit\" — no named sources, statistics, or specific examples, and no explanation of how evidence proves the point.",
+        "Organization": "All expected parts appear — position, two body points, a counterargument (\"However, some people need their cars\"), and a conclusion (\"In conclusion, banning cars downtown is a good idea\") — but the structure is formulaic and the counterargument is only briefly acknowledged rather than answered.",
+        "Mechanics": "Prose is clean with no real errors, but sentences are short and repetitive (\"The air downtown is not good. If we ban cars, people will breathe better.\"), matching the plain-and-repetitive anchor."
+      },
+      "needs_review": false,
+      "seconds": 1.77,
+      "cost_usd": 0.000287472,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.8,
+        "Organization": 0.85,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "\"Downtowns should ban private cars, and the sooner the better. The policy is popular, practical, and proven.\" — a clear, arguable position that previews the reasons (popularity, practicality, evidence) developed in the body.",
+        "Evidence": "Named sources and statistics are consistently explained: \"over 300 European cities have restricted cars in their centers, and many have seen nitrogen dioxide drop by 20 to 30 percent,\" plus WHO fatality figures, the 30-vs-20 mph risk comparison, and a New York pedestrian-zone retail study. Each is tied back to the claim (\"downtown air pollution is concentrated where people walk\"), though the New York study is unnamed and the equity point is asserted rather than evidenced.",
+        "Organization": "All parts are present and linked: air quality, then \"Safety is the second argument,\" then \"Critics respond that bans hurt workers and businesses\" with a two-part rebuttal (\"The business objection is weaker than it sounds... The equity objection is stronger\"), and a conclusion that reinforces the thesis with a condition (\"provided the city builds transit first\"). The counterargument is answered but does not substantially strengthen the case, and the opening is a bit list-like.",
+        "Mechanics": "Clean, varied prose with precise phrasing: \"A city is not a highway with buildings attached,\" \"phases enforcement honestly,\" and \"a pedestrian struck at 30 miles per hour is more than five times as likely to die as one struck at 20.\" No errors impede reading."
+      },
+      "needs_review": false,
+      "seconds": 2.623,
+      "cost_usd": 0.00035918999999999995,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    }
+  ]
+}

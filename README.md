@@ -1,23 +1,76 @@
 # RubricRunner
 
-Auditable, AI-assisted assignment feedback for instructors.
+RubricRunner helps a teacher grade a class set of essays with an LLM. The model proposes a score and a reason for
+each rubric criterion, and flags the scores it is unsure about. Nothing reaches a student until it passes the review
+rules and is published, and every published grade can be traced to the model output and prompt behind it.
 
-## 1. What RubricRunner does
+The model runs on DeepSeek's API. Everything else runs on a laptop.
 
-An instructor creates an assignment with a weighted rubric, imports a class roster with each
-student's submission, and starts one batch grading run against a named prompt version. The grader
-returns per-criterion scores with confidences and justifications; low-confidence or borderline
-results are forced into human review instead of being auto-published. The instructor opens a
-student, sees the AI's score next to their own edit, and saves a new teacher version without ever
-mutating the AI's version. Only a teacher-approved version can be published, and the published
-grade retains a complete lineage back to the exact model output and prompt version that produced
-it. RubricRunner is built for high-school and college instructors and teaching teams who grade
-writing at scale but cannot hand-wave the audit trail.
+## Results
 
-> **The guarantee:** no grade reaches a student without a teacher-approved version, and every
-> published grade is auditable back to the model output and prompt version that produced it.
+I graded 12 essays with `deepseek-flash`, three times per prompt version. **An AI model wrote the reference scores,
+not a teacher.** So these tables show how closely two models agree. They do not show how good the grades are.
 
-## 2. Architecture
+| Prompt | Graded | Criterion error | Total error | Total bias | Spearman | Rejected outputs | Scores that changed between repeats | Sent to review | Sent to review and off by more than 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| `v1_basic` | 36 | 0.93 | 2.60 | +2.35 | 0.973 | 0 of 36 | 4 of 48 | 25% | 67% |
+| `v2_criterion_anchored` | 36 | 0.86 | 1.71 | +1.26 | 0.975 | 9 of 45 | 4 of 48 | 25% | 0% |
+| `v3_stricter_anchors` | 36 | 0.64 | 1.28 | -0.22 | 0.983 | 1 of 37 | 8 of 48 | 14% | 0% |
+
+Errors are in points. A total has 25 points, and a positive bias means the model is more generous than the reference.
+Spearman compares the order of the essays, and 1 is the same order.
+
+Mean error per criterion (Evidence has 10 points, the others 5):
+
+| Prompt | Thesis | Evidence | Organization | Mechanics |
+|---|---|---|---|---|
+| `v1_basic` | 0.85 | 0.92 | 1.06 | 0.92 |
+| `v2_criterion_anchored` | 0.75 | 1.01 | 1.03 | 0.67 |
+| `v3_stricter_anchors` | 0.75 | 0.89 | 0.58 | 0.33 |
+
+| Prompt | Median time | Longest time | Cost per 1,000 essays |
+|---|---|---|---|
+| `v1_basic` | 3.0 s | 5.9 s | $0.34 |
+| `v2_criterion_anchored` | 2.5 s | 8.7 s | $0.44 |
+| `v3_stricter_anchors` | 2.5 s | 4.4 s | $0.41 |
+
+The model puts the essays in almost the same order as the reference with every prompt. What changes is how strict it
+is. The files in `eval/results/deepseek-flash/` hold every score, reason and rejected output.
+
+### Where the model and the reference disagreed
+
+I went through the v2 disagreements and wrote v3 from them.
+
+| Group | Example | v3 |
+|---|---|---|
+| Rubric too vague for Organization | Essay S08 lists "First, Second, Third" and gets 5 of 5; the reference says 3 | new level for complete but formulaic essays |
+| Rubric too vague for Mechanics | plain sentences without errors get 5 of 5; the reference says 3 | new levels for sentence variety |
+| Invalid output | the same criterion listed twice, so the validator rejected it | the prompt names the four criteria in order |
+| Reference is doubtful | S17 is about basketball, yet the reference gives 2 points for evidence | nothing changed |
+
+v3 was written and tested on the same 12 essays, so part of its gain may not carry over to new essays.
+
+### Mock provider (self-test)
+
+`MockProvider` is a set of fixed rules that stands in for a model in the tests. CI checks that it still produces the
+files in `eval/results/mock/`. Its scores say nothing about a real model.
+
+With it, a batch of 24 essays finished without failures. In a second run I made two essays fail, and the run ended as
+`partial` with the other 22 graded.
+
+## Validated and not validated
+
+Validated:
+- Live grading with DeepSeek, including retries after invalid output.
+- The API, grading queue and database, by tests in CI.
+- Grading, editing, publishing and the history page, by one browser test in CI. It uses the mock provider.
+
+Not validated:
+- Agreement with real teachers.
+- Claude and OpenAI models. The code supports them, but I have not run them.
+- Other assignments or rubrics.
+
+## How it works
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
@@ -33,7 +86,7 @@ writing at scale but cannot hand-wave the audit trail.
 │ FastAPI (port 8000)                                           │
 │  routers: assignments · submissions · feedback · grading      │
 │  grading queue: asyncio pool (4 workers), grading_runs table  │
-│  providers: Anthropic | OpenAI | deterministic MockProvider   │
+│  providers: Anthropic | OpenAI | DeepSeek | MockProvider      │
 └───────────────┬───────────────────────────────────────────────┘
                 │ SQLAlchemy 2.x
                 ▼
@@ -43,259 +96,57 @@ writing at scale but cannot hand-wave the audit trail.
 │  submissions · grading_runs · grading_run_items ·             │
 │  feedback_versions · criterion_scores · published_grades      │
 └───────────────▲───────────────────────────────────────────────┘
-                │ reads the same submissions and prompt registry
+                │ uses the same essays, prompts and validator
 ┌───────────────┴───────────────────────────────────────────────┐
-│ eval/run_eval.py (offline)                                    │
-│  MockProvider → 12 AI-labeled submissions → eval/results/*    │
+│ eval/run_eval.py (no database)                                │
+│  DeepSeek or MockProvider → 12 essays → eval/results/*        │
 └───────────────────────────────────────────────────────────────┘
 ```
 
-### Data model
+- **Versions are never changed.** A teacher's edit is a new version that points to the one before it.
+- **Review rules.** A grade needs review if a confidence is below 0.65, if the total is within 1 point of the pass mark
+  (60%), or if the model's first output was invalid. The API refuses to publish it until a teacher saves a version.
+- **Retries.** Invalid output is sent back with the error, up to 3 calls. A failed essay does not stop the batch.
+- **Restarts.** Runs are stored in PostgreSQL and continue after a restart without grading an essay twice.
 
-| Table | Purpose |
-|---|---|
-| `courses`, `assignments`, `rubric_criteria` | The assignment and its rubric, ordered by `order_index`. |
-| `students`, `submissions` | Roster and prose submissions, unique per `(assignment, student)`. |
-| `grading_runs` | Durable run state: `queued → running → succeeded / partial / failed`, counters, timestamps, error summary. |
-| `grading_run_items` | Per-submission outcome for a run (attempts, error, produced version). Supporting table for partial-failure reporting. |
-| `feedback_versions` | Append-only grade versions: `source` (`ai`/`teacher`), `parent_version_id`, totals, `needs_review`, `raw_model_output` (JSONB), `prompt_version`, author. |
-| `criterion_scores` | Per-criterion points, confidence, and justification owned by exactly one feedback version. |
-| `published_grades` | One row per submission (`UNIQUE`), pointing at the version the student sees. |
+## How to run
 
-### Versioning and lineage rules
-
-- **Versions are append-only.** No code path updates or deletes an existing
-  `feedback_versions` row or its `criterion_scores`.
-- An **AI version** has `parent_version_id = NULL`, `source = ai`, a `prompt_version`, and the
-  exact `raw_model_output` (raw text, parsed result, attempts, review reasons).
-- A **teacher version** points `parent_version_id` at the version being edited,
-  `source = teacher`, `needs_review = false`, and inherits the parent's `prompt_version` so the
-  model provenance survives the edit.
-- **Publishing** updates the single `published_grades` row to point at a chosen version. The API
-  returns `409` if that version has `needs_review = true`.
-- **Audit trail** (`GET /submissions/{id}/audit-trail`) walks `parent_version_id` from the
-  published version back to the originating AI version and includes each version's raw model
-  output and prompt version.
-- The roster status is derived, never stored: `ungraded`, `ai_graded`, `needs_review`,
-  `teacher_edited`, `published` (published only when the published version is still the latest).
-
-### Confidence gate (exact thresholds)
-
-After validation, an AI version is flagged `needs_review = true` when **any** of these is true:
-
-1. any criterion has `confidence < 0.65`;
-2. the total is within **1.0 point** of the pass boundary, defined as
-   `0.60 × assignment.max_points` (15 of 25 for the demo assignment);
-3. the output needed a schema-repair retry.
-
-Publishing a flagged version is blocked by the API with HTTP 409 and the UI disables the publish
-button. Saving a teacher version clears the flag because the teacher has then approved the score.
-
-### Retries and partial-failure runs
-
-- **Structured-output repair:** a parse or `GradeResult` validation failure is retried up to 3
-  total model calls, with the validator error appended as a repair instruction. Exhausting all
-  three raises `GradingError`.
-- **Per-submission retry:** the batch runner attempts each submission up to 3 times with
-  exponential backoff (0.25s, then 0.5s).
-- **Run outcome:** one submission failing never aborts the run. `failed == 0` → `succeeded`;
-  `0 < failed < total` → `partial`; `failed == total` → `failed`. Every run item records attempts
-  and the error.
-- **Restart safety:** run state lives in Postgres. A run left `running` is requeued at startup;
-  successes already tied to the run are reconciled from `feedback_versions`, so completed
-  submissions are not graded twice.
-
-## 3. How to run
-
-Prerequisites: Python 3.11, Node.js 20+, Docker, `make`.
+You need Python 3.11, Node.js 20 or newer, and Docker.
 
 ```bash
-git clone <repo-url> RubricRunner
-cd RubricRunner
 cp .env.example .env
-make install                 # creates api/.venv and runs npm install
+make install
 docker compose up -d postgres
-make migrate                 # Alembic → latest schema
-make seed                    # idempotent demo course: 24 students + submissions
+make migrate && make seed    # demo class with 24 essays
+make api-dev                 # http://localhost:8000
+make web-dev                 # http://localhost:3000, in a second terminal
 ```
 
-Run the services in two terminals:
+The default provider is the mock. For a real model, set `LLM_PROVIDER` to `deepseek`, `anthropic` or `openai` in `.env`
+and add its API key.
 
 ```bash
-make api-dev                 # http://localhost:8000 (reload)
-make web-dev                 # http://localhost:3000
+make test        # needs PostgreSQL
+make test-e2e    # browser test
+make eval        # mock evaluation, no key or database
+make eval-live   # DeepSeek evaluation, needs DEEPSEEK_API_KEY
 ```
 
-Notes:
+## Limitations
 
-- Postgres is exposed on host port **5434** (container 5432) because 5432 is commonly occupied
-  by a local Postgres. The URL in `.env.example` matches.
-- `make seed` is idempotent: it replaces the demo course and resets identity sequences, so
-  assignment #1 stays assignment #1 across re-runs.
+- Twelve made-up essays on one topic, scored by an AI model, are a small test.
+- The model reports high confidence even when it is wrong. With v3, the essays sent to review were not the ones with
+  the largest errors.
+- The queue runs inside the API process, so it does not spread over several servers.
+- There is no login. The demo trusts whoever opens it.
+- `web/lib/types.ts` is copied from the API schema by hand and can go out of date.
 
-### Full stack with Docker Compose
+## What I learned
 
-```bash
-docker compose up -d --build
-docker compose exec api python -m seed
-```
-
-The API container runs `alembic upgrade head` before starting. The web app is at
-`http://localhost:3000` and reaches the API at `http://api:8000`; browser SSE goes through a
-same-origin Next.js proxy, so it works inside Compose too.
-
-### Tests and eval
-
-```bash
-make test                    # pytest: API + grading + queue + eval metrics
-make test-e2e                # Playwright (API, web and Postgres must be up)
-make eval                    # writes eval/results/<version>.json + summary.md
-```
-
-`make test-e2e` uses Playwright's `webServer` config to start the API and web app if they are not
-already running; Postgres must be up and migrated. The single spec reseeds the demo database at
-the start, grades the class, edits two criteria, saves, publishes, and checks the history and
-audit trail.
-
-### Switching LLM provider
-
-`LLM_PROVIDER=mock` is the default and is used for tests, CI, and every number below. To use a
-real provider, set it in `.env`:
-
-```bash
-LLM_PROVIDER=anthropic
-ANTHROPIC_API_KEY=sk-ant-...
-# optional overrides
-ANTHROPIC_MODEL=claude-sonnet-4-5
-```
-
-```bash
-LLM_PROVIDER=openai
-OPENAI_API_KEY=sk-...
-OPENAI_MODEL=gpt-4o
-```
-
-The provider abstraction is one blocking `complete(system, user) -> str` call; Anthropic and
-OpenAI adapters are thin wrappers over the official SDKs. No code changes are needed to switch.
-
-### Type contract
-
-`web/lib/types.ts` is **hand-mirrored** from the FastAPI OpenAPI schema. The generated contract is
-committed as `openapi.json` and can be refreshed with:
-
-```bash
-make api-openapi
-```
-
-We chose mirroring over a codegen step so the web build has no Python/codegen dependency.
-Runtime validation remains authoritative in Pydantic v2.
-
-## 4. Results
-
-I produced all figures below with the deterministic `MockProvider` and the
-12 reference submissions in `eval/data/gold_scores.json`. An AI model scored those references, not a
-teacher, so the figures show agreement with that model and not grading accuracy.
-
-### Eval: per-criterion exact and within-1 agreement
-
-| Prompt | Thesis exact | Evidence exact | Organization exact | Mechanics exact | Thesis ±1 | Evidence ±1 | Organization ±1 | Mechanics ±1 |
-|---|---|---|---|---|---|---|---|---|
-| `v1_basic` | 17% | 0% | 33% | 42% | 58% | 25% | 92% | 100% |
-| `v2_criterion_anchored` | 33% | 17% | 25% | 42% | 58% | 50% | 83% | 92% |
-
-### Eval: per-criterion MAE and totals
-
-| Prompt | Thesis MAE | Evidence MAE | Organization MAE | Mechanics MAE | Overall MAE | Total-score MAE |
-|---|---|---|---|---|---|---|
-| `v1_basic` | 1.50 | 2.17 | 0.75 | 0.58 | 1.25 | 4.00 |
-| `v2_criterion_anchored` | 1.17 | 1.50 | 0.92 | 0.67 | 1.06 | 2.08 |
-
-### Eval: aggregate metrics
-
-| Prompt | n | Pearson (totals) | Spearman (totals) | Rubric adherence | Needs-review rate | Flagged items off by >1 |
-|---|---|---|---|---|---|---|
-| `v1_basic` | 12 | 0.914 | 0.918 | 100% | 92% (11/12) | 91% (10/11) |
-| `v2_criterion_anchored` | 12 | 0.928 | 0.894 | 100% | 50% (6/12) | 50% (3/6) |
-
-**Which prompt won:** `v2_criterion_anchored` won on total-score MAE (2.08 vs 4.00, better by
-1.92 points), overall criterion MAE (1.06 vs 1.25), and evidence within-1 agreement (50% vs 25%,
-+25 points); `v1_basic` won on Spearman rank correlation (0.918 vs 0.894), organization exact
-match (33% vs 25%), and organization within-1 agreement (92% vs 83%).
-
-### Batch grading run (Step 4)
-
-| Metric | Value |
-|---|---|
-| Submissions graded | 24 |
-| Completed | 24 |
-| Failed | 0 |
-| Status | `succeeded` |
-| Needs review | 15 of 24 |
-| Wall-clock | 0.52 s |
-| Worker concurrency | 4 |
-
-### Injected-failure run
-
-| Metric | Value |
-|---|---|
-| Total | 24 |
-| Completed | 22 |
-| Failed | 2 (S17, S18; 3 attempts each) |
-| Status | `partial` |
-
-### Tests
-
-| Suite | Count | Result |
-|---|---|---|
-| pytest | 25 tests | all passed |
-| Coverage (`pytest --cov=app`) | 91% | 1222 statements, 106 missed |
-| Playwright | 1 spec | passed (grade → edit 2 criteria → save → publish → history/audit) |
-
-### Repository size
-
-Command used:
-
-```bash
-git ls-files '*.py' | xargs wc -l | tail -1
-git ls-files '*.ts' '*.tsx' | xargs wc -l | tail -1
-```
-
-- Python: **4,846 lines** (API, tests, seed, eval harness)
-- TypeScript/TSX: **1,464 lines** (Next.js app, components, lib, Playwright spec)
-
-## 5. Design tradeoffs and what I'd do next
-
-- **In-process asyncio queue instead of Celery/Redis.** The queue is durable in Postgres and uses
-  `SELECT … FOR UPDATE SKIP LOCKED`, so a restart does not lose work and there is no broker to
-  operate. The cost is that workers share the API process and cannot scale across replicas
-  without moving the runner to a dedicated process.
-- **Append-only versions instead of mutable grades.** Every save creates a row, which makes the
-  audit trail trivial to prove and impossible to rewrite. The tradeoff is more rows and the need
-  to derive "current" state from the latest version and the published pointer.
-- **MockProvider as the CI oracle.** It is deterministic, needs no keys, and exercises the real
-  prompt registry and validator. But it is a heuristic simulator, not a model-quality signal: its
-  sensitivity to prompt detail is engineered, and its agreement numbers should not be read as
-  Anthropic/OpenAI performance.
-- **Conservative confidence gate.** The gate flagged 15 of 24 submissions in the demo run and
-  6 of 12 reference essays. That is high recall and low precision (50% of flagged items were genuinely
-  off by more than 1 point under v2). In production I would tune on a larger labeled set and add
-  teacher dispositions ("agree/disagree with flag") as feedback labels.
-- **Hand-mirrored TypeScript types.** This keeps the web build free of codegen and Python
-  dependencies. The risk is drift; committing `openapi.json` and running `make api-openapi` during
-  review is the current mitigation, and generated types would be the next step.
-- **Synchronous SQLAlchemy inside `asyncio.to_thread`.** Simple and correct at class scale
-  (24 submissions in 0.52 s), but it blocks a worker thread per call. At higher volume I would
-  split into a separate worker service and use async SQLAlchemy or a task queue.
-- **SSE backed by 0.2 s polling.** The SSE endpoint polls the run row and emits on change. It is
-  easy to reason about and survives restarts, but Postgres `LISTEN/NOTIFY` or Redis pub/sub would
-  cut the polling traffic.
-- **Small reference set, labelled by an AI model.** Twelve essays without any human scores cannot show
-  how well the system grades. Next I would have at least two teachers score a larger set, measure how
-  often they agree, and compare against that.
-- **No authentication/authorization yet.** The demo assumes one trusted instructor. A real
-  deployment needs SSO, course-level permissions, and an audit of who published what (the schema
-  already stores `published_by` and `created_by`).
+- TODO
+- TODO
+- TODO
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

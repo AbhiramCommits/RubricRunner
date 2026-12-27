@@ -2,7 +2,7 @@
 
 The provider protocol is deliberately small: one blocking completion call. The
 deterministic MockProvider is the oracle for tests, CI and the eval harness;
-AnthropicProvider and OpenAIProvider are thin adapters over the official SDKs.
+AnthropicProvider, OpenAIProvider and DeepSeekProvider are thin adapters over the official SDKs.
 """
 
 from __future__ import annotations
@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
+from collections.abc import Callable
 from typing import Any, Protocol
 
 from app.config import get_settings
@@ -70,6 +72,49 @@ class OpenAIProvider:
                 {"role": "user", "content": user},
             ],
         )
+        return response.choices[0].message.content or ""
+
+
+class DeepSeekProvider:
+    """DeepSeek through its OpenAI-compatible API, without the thinking mode."""
+
+    name = "deepseek"
+
+    def __init__(self, on_call: Callable[[dict[str, float]], None] | None = None) -> None:
+        from openai import OpenAI
+
+        settings = get_settings()
+        if not settings.deepseek_api_key:
+            raise RuntimeError("DEEPSEEK_API_KEY is not set; set LLM_PROVIDER=mock for offline use")
+        self.model = settings.deepseek_model
+        self._on_call = on_call
+        self._client = OpenAI(
+            api_key=settings.deepseek_api_key, base_url="https://api.deepseek.com"
+        )
+
+    def complete(self, system: str, user: str) -> str:
+        started = time.perf_counter()
+        response = self._client.chat.completions.create(
+            model=self.model,
+            temperature=0,
+            max_tokens=2048,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            extra_body={"thinking": {"type": "disabled"}},
+        )
+        usage = response.usage
+        if self._on_call is not None and usage is not None:
+            details = usage.prompt_tokens_details
+            self._on_call(
+                {
+                    "seconds": time.perf_counter() - started,
+                    "prompt_tokens": usage.prompt_tokens,
+                    "cached_tokens": (details.cached_tokens if details else 0) or 0,
+                    "completion_tokens": usage.completion_tokens,
+                }
+            )
         return response.choices[0].message.content or ""
 
 
@@ -538,6 +583,8 @@ def provider_metadata() -> tuple[str, str]:
         return "anthropic", settings.anthropic_model
     if choice == "openai":
         return "openai", settings.openai_model
+    if choice == "deepseek":
+        return "deepseek", settings.deepseek_model
     return "mock", MockProvider.model
 
 
@@ -550,5 +597,7 @@ def build_provider(name: str | None = None) -> LLMProvider:
         return AnthropicProvider()
     if choice == "openai":
         return OpenAIProvider()
+    if choice == "deepseek":
+        return DeepSeekProvider()
     raise ValueError(f"Unknown LLM_PROVIDER: {choice}")
 

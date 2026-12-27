@@ -1,0 +1,1239 @@
+{
+  "prompt_version": "v1_basic",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "n": 36,
+  "repeats": 3,
+  "criteria": {
+    "Thesis": {
+      "n": 36.0,
+      "exact_match_rate": 0.25,
+      "within_1_rate": 0.8056,
+      "mae": 0.8472
+    },
+    "Evidence": {
+      "n": 36.0,
+      "exact_match_rate": 0.1667,
+      "within_1_rate": 0.8056,
+      "mae": 0.9167
+    },
+    "Organization": {
+      "n": 36.0,
+      "exact_match_rate": 0.0833,
+      "within_1_rate": 0.7222,
+      "mae": 1.0556
+    },
+    "Mechanics": {
+      "n": 36.0,
+      "exact_match_rate": 0.25,
+      "within_1_rate": 0.5833,
+      "mae": 0.9167
+    }
+  },
+  "overall_mae": 0.934,
+  "total_score_mae": 2.5972,
+  "total_score_bias": 2.3472,
+  "pearson_total": 0.9314,
+  "spearman_total": 0.9733,
+  "rubric_adherence_rate": 1.0,
+  "model_calls": 36,
+  "rejected_outputs": 0,
+  "scores_that_changed_between_repeats": "4 of 48",
+  "flagged": 9.0,
+  "flagged_rate": 0.25,
+  "flagged_off_by_more_than_1": 6.0,
+  "flagged_precision": 0.6667,
+  "p50_seconds": 2.99,
+  "max_seconds": 5.87,
+  "usd_per_submission": 0.000344,
+  "rows": [
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, arguable, and positioned early: 'American cities should ban private cars from their downtown cores,' followed by a clear preview of three supporting reasons (emissions, safety, public space). The conclusion reinforces the position with a memorable framing ('not a war on drivers; it is a decision about what a city is for').",
+        "Evidence": "Strong, specific evidence across multiple categories: EPA data on transportation emissions (58 percent of the total), the Oslo through-traffic removal in 2019, pedestrian survival rates at 20 vs. 40 mph, and Madrid's cordon restrictions. The counterargument about low-income workers without transit is addressed directly and answered with concrete policy remedies (phasing, delivery and accessibility exemptions, transit expansion). Minor weaknesses: the Oslo and Madrid claims are asserted without named sources, and the emissions figure's precise scope is not fully specified, which slightly weakens verifiability.",
+        "Organization": "Clean, logical structure: hook and thesis, environmental paragraph, safety paragraph, counterargument-and-rebuttal paragraph, and a conclusion that reframes the debate. Transitions are effective ('The environmental case is the strongest,' 'Safety follows the same logic,' 'Skeptics argue'). Each paragraph has a clear controlling idea.",
+        "Mechanics": "Prose is polished and error-free. Sentence variety is strong, punctuation (colons, semicolons, dashes) is used correctly, and word choice is precise and vivid ('parking lots with storefronts attached,' 'bake in the sun'). No grammatical or spelling issues detected."
+      },
+      "needs_review": false,
+      "seconds": 2.976,
+      "cost_usd": 0.00036858599999999996,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, positioned in the opening paragraph, and previews the three supporting lines of argument (emissions, land use, safety) while acknowledging cost. The position is unambiguous and sustained throughout, including a clear restatement in the conclusion.",
+        "Evidence": "Strong use of specific, relevant evidence: WHO emissions figures, Barcelona's superblocks with a 25 percent traffic reduction, New York's Broadway closure and retail sales data, and European pedestrian-zone findings. Counterarguments on small business and equity are addressed directly with reasoned rebuttals and policy solutions. The essay falls short of full marks because some claims are asserted without sourcing (the parking-acreage comparison, the European sales claim), and the safety point promised in the thesis is never actually developed with evidence.",
+        "Organization": "Clear, logical structure: thesis, three body paragraphs each advancing one argument, a counterargument paragraph with rebuttal, and a conclusion that reframes the issue. Transitions are effective ('Start with the air,' 'The economic argument is also stronger,' 'The fairest objection is equity'), and paragraphs are coherent and well-focused.",
+        "Mechanics": "Prose is clean and controlled with no errors in grammar, punctuation, or spelling. Sentence variety is good, and the tone is appropriately formal and argumentative. Word count falls within the 250-400 range."
+      },
+      "needs_review": false,
+      "seconds": 4.438,
+      "cost_usd": 0.000323586,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The thesis is stated clearly in the opening sentence ('Private cars should be banned from downtown areas') and previews the three supporting lines of reasoning (pollution, safety, land use). The position is unambiguous and maintained consistently through the conclusion, which restates the claim. This is a model argumentative thesis for a short essay.",
+        "Evidence": "The essay offers specific, relevant support: the EPA's 29 percent transportation emissions figure, the 30 mph versus 15 mph fatality comparison, named examples (Madrid and Milan), and a reasoned land-use argument about parking lots. The counterargument about rural drivers and people with disabilities is acknowledged and answered with concrete safeguards (accessible permits, timed deliveries, transit improvements). However, the Madrid and Milan claims are asserted without citation or specifics, and the parking-lot-to-housing point is speculative rather than evidenced. The evidence is solid but not fully developed or sourced.",
+        "Organization": "The structure is clean and easy to follow: a clear thesis, three body paragraphs each signaled by an ordinal transition ('First,' 'Second,' 'Third'), a counterargument paragraph with a concession-and-rebuttal move, and a concluding paragraph that ties the points together. Paragraphs are focused on single ideas and the transitions are effective.",
+        "Mechanics": "The prose is polished and error-free. Sentences are varied in length and structure, punctuation is correct, and word choice is precise ('dead space,' 'concentrate those emissions'). No grammatical, spelling, or usage issues are present."
+      },
+      "needs_review": false,
+      "seconds": 2.796,
+      "cost_usd": 0.00033663599999999997,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.5,
+        "Evidence": 6.5,
+        "Organization": 4.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay takes a clear position in favor of a downtown car ban and previews the main lines of support (pollution, safety, people-centered design). The thesis is slightly hedged ('should think carefully... but I think'), which softens the claim, but the position remains unmistakable and is restated in the conclusion.",
+        "Evidence": "The essay offers one cited statistic (American Lung Association, four in ten Americans) and one named example (Copenhagen), plus general reasoning about pedestrian safety and walkable retail. However, the Copenhagen reference is asserted without specifics, the business claim ('stores in walkable areas often do better') is unsupported, and the counterargument is addressed only briefly before the essay concedes a fairness concern that is not fully resolved. More concrete data or named studies would strengthen the argument.",
+        "Organization": "The essay follows a clear structure: thesis, two supporting body paragraphs, a counterargument paragraph with a rebuttal, a concession paragraph, and a conclusion. Transitions ('One reason is,' 'Another reason is,' 'Some people say,' 'Overall') guide the reader effectively. The concession paragraph on accessibility sits somewhat awkwardly after the rebuttal, but the overall flow is logical.",
+        "Mechanics": "The prose is clean and readable with correct grammar, punctuation, and spelling throughout. Sentences are varied and appropriately concise. A few constructions are slightly informal ('I think,' 'does not have to be total'), but there are no mechanical errors that impede understanding."
+      },
+      "needs_review": false,
+      "seconds": 2.861,
+      "cost_usd": 0.00034675200000000003,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 5.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('cities should ban cars downtown') and restates it in the conclusion, so the stance is unmistakable. However, the thesis is thin: it lists two general reasons (environment, danger) without previewing the safety, space, or counterargument elements that follow, and it offers no qualifier or scope (e.g., private cars, downtown cores specifically).",
+        "Evidence": "Evidence is sparse and largely generic. The one cited source (WHO air pollution deaths) is relevant but not tied to downtown car bans specifically, and the remaining support consists of assertions ('drivers sometimes do not pay attention,' 'parking lots could become parks') with no examples, statistics, or named cities that have implemented bans. The counterargument paragraph acknowledges inconvenience and business concerns and offers reasonable rebuttals (buses, bike lanes, walkability), which earns partial credit, but the rebuttals are undeveloped and unsupported.",
+        "Organization": "The structure is clear and easy to follow: introduction with position, three body paragraphs marked by 'First/Second/Third,' a counterargument paragraph, and a conclusion. Transitions are functional though formulaic, and the conclusion mostly restates rather than synthesizing. Paragraphs are short and somewhat underdeveloped, but the logical progression from claim to reasons to objection to conclusion is sound.",
+        "Mechanics": "The prose is clean and readable with virtually no errors in grammar, spelling, or punctuation. Sentences are simple and repetitive in structure, and word choice is basic ('Cars are bad,' 'nicer'), which keeps the writing below a fully polished academic register, but there are no mechanical mistakes that impede meaning."
+      },
+      "needs_review": false,
+      "seconds": 3.266,
+      "cost_usd": 0.000365052,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 4.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Downtown areas should ban cars') and previews three supporting reasons, and the conclusion restates the position. However, the thesis is a bare assertion with no reasoning or qualification, and the 'I have three reasons for this opinion' framing reads as a list rather than a developed argument.",
+        "Evidence": "Evidence is asserted rather than demonstrated: 'cars release carbon dioxide,' 'many people die from car accidents every year,' and 'parking lots take up space' are generic claims with no statistics, named cities, studies, or concrete examples. The counterargument is acknowledged (convenience, business customers) and briefly rebutted, which earns partial credit, but the rebuttals ('buses can replace cars,' 'walkers spend money too') are unsupported and dismissive rather than reasoned.",
+        "Organization": "The structure is clear and easy to follow: introduction with thesis, three body paragraphs each devoted to one reason, a counterargument paragraph, and a conclusion. Transitions are mechanical ('First,' 'Second,' 'Third') and paragraphs are very short and underdeveloped, but the logical order and signposting are sound.",
+        "Mechanics": "The prose is clean and error-free in grammar, spelling, and punctuation, with complete sentences throughout. Sentence variety is limited and the register is somewhat informal and repetitive ('This is bad,' 'So the problems are not big'), which keeps it just short of full marks."
+      },
+      "needs_review": false,
+      "seconds": 4.848,
+      "cost_usd": 0.00034584599999999997,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The opening states a clear position ('Downtown should ban cars') and the closing restates it, so the stance is unambiguous. However, the thesis is not developed into a claim about why the ban is warranted, and the supporting sentence ('Cars are bad and they cause problems') is vague rather than a defensible argument.",
+        "Evidence": "The essay offers only general assertions (pollution, global warming, safety) and one anecdotal observation ('I saw a car almost hit someone'). No statistics, studies, or concrete city examples are provided, and the global warming claim is unsupported. Counterarguments are acknowledged ('Some people like cars because they are fast,' 'Businesses might lose money') but dismissed with speculation ('maybe not') rather than reasoning or evidence.",
+        "Organization": "There is a recognizable structure: position statement, two body paragraphs introduced by 'First' and 'Second,' a brief counterargument paragraph, and a conclusion. Transitions are mechanical and the counterargument paragraph is underdeveloped, but the overall sequence is logical and easy to follow.",
+        "Mechanics": "Sentences are short but grammatically correct, with accurate spelling, punctuation, and capitalization throughout. The writing is clear and error-free, though the style is simple and repetitive."
+      },
+      "needs_review": true,
+      "seconds": 2.573,
+      "cost_usd": 0.000316218,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.5,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 3.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.92,
+        "Organization": 0.88,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Cars should be banned downtown') and restates it in the conclusion, so the stance is unmistakable. However, the thesis is bare and undeveloped: 'It is a good idea for the city' adds no reasoning or preview of the argument, and the position is never framed in response to the actual question about private cars in downtown cores.",
+        "Evidence": "The essay offers three reasons (pollution/health, safety, space for housing), which shows an attempt at support, but each is asserted rather than evidenced. There are no statistics, no named cities or real-world examples, and no explanation of mechanisms (e.g., how much pollution or how many pedestrian injuries). The counterargument is acknowledged in one sentence ('Some people need cars but they can take the bus') and dismissed with an unsupported proposal to add buses, so it is not genuinely engaged. The essay is also well under the 250-400 word requirement.",
+        "Organization": "The structure is clear and easy to follow: thesis, three body points marked by 'First/Second/Third,' a brief counterargument paragraph, and a conclusion. Transitions are mechanical and repetitive, and the paragraphs are single-sentence assertions rather than developed units, but the logical order is sound and the reader never loses the thread.",
+        "Mechanics": "Sentences are short and mostly readable, but there are recurring errors: subject-verb agreement ('If there is no cars'), missing commas after introductory elements and before clauses ('In conclusion I think'), and informal register ('It is a good idea,' 'The city should do it'). Vocabulary is limited and repetitive, and the writing lacks the sentence variety expected at this level."
+      },
+      "needs_review": true,
+      "seconds": 3.351,
+      "cost_usd": 0.00037081799999999997,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 1.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.95,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The student takes a clear position (ban cars downtown) and states it explicitly, which satisfies the core of the criterion. However, the thesis is thin and undeveloped—it offers no reasoning or roadmap for the argument, and the closing 'That is my opinion' weakens the argumentative stance rather than reinforcing it.",
+        "Evidence": "The essay asserts that cars 'pollute and cause accidents' but provides no specific evidence, statistics, examples, or reasoning to support these claims. No counterargument is addressed at all, which the prompt explicitly requires. The submission is far below the 250-400 word requirement, leaving no room for developed support.",
+        "Organization": "There is a rudimentary structure—claim, brief reasons, restated position—but no introduction with context, no body paragraphs developing separate points, and no conclusion that synthesizes the argument. The essay reads as a single undeveloped paragraph rather than an organized argument.",
+        "Mechanics": "The sentences are grammatically correct, punctuation is accurate, and there are no spelling errors. The writing is clear at the sentence level; the weakness is in scope and development rather than mechanics."
+      },
+      "needs_review": false,
+      "seconds": 2.478,
+      "cost_usd": 0.00031418399999999996,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.99,
+        "Evidence": 0.99,
+        "Organization": 0.95,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The essay argues that basketball is the best sport, which does not answer the assigned question about banning private cars from downtown cores. No position on the prompt is stated.",
+        "Evidence": "All supporting details (Lakers championships, game length, crowd atmosphere) relate to basketball and are irrelevant to the car-ban question. No evidence or examples address downtown traffic, emissions, or economic effects, and the counterargument about football is off-topic.",
+        "Organization": "The paragraphing is functional: an introduction with a claim, body paragraphs, a brief counterargument paragraph, and a conclusion. However, the structure serves an unrelated topic, so it does not organize an argument for the assigned prompt.",
+        "Mechanics": "Sentences are clear and grammatically correct with essentially no errors in spelling, punctuation, or usage. The writing is simple but mechanically sound."
+      },
+      "needs_review": false,
+      "seconds": 2.204,
+      "cost_usd": 0.000263268,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Downtown should ban private cars') and previews two supporting reasons (environment and safety), which are restated in the conclusion. The thesis is clear but thin and general, with no acknowledgment of scope or nuance (e.g., which vehicles, what exceptions), so it falls short of a fully developed argumentative claim.",
+        "Evidence": "Evidence is asserted rather than demonstrated. 'According to some studies' cites no study, no data, and no source; claims about air quality, climate change, and pedestrian danger are unsupported generalizations. No concrete examples of cities that have implemented car bans are given. The counterargument is acknowledged (people need cars, disabled drivers, delivery trucks) and a partial response is offered (buses, exceptions), which earns some credit, but the rebuttal is undeveloped and the essay is well under the 250-400 word requirement.",
+        "Organization": "The essay follows a recognizable argumentative structure: thesis, two body paragraphs of support, a counterargument paragraph, and a conclusion. Paragraphs are focused on single ideas and transitions ('Also,' 'However,' 'In conclusion') guide the reader. However, paragraphs are very short and underdeveloped, and the counterargument paragraph shifts abruptly into proposed solutions without explicitly rebutting the objection.",
+        "Mechanics": "The prose is clean and readable with correct sentence boundaries, punctuation, and spelling throughout. Sentences are simple and repetitive, and word choice is basic, but there are no grammatical errors that impede understanding."
+      },
+      "needs_review": true,
+      "seconds": 3.088,
+      "cost_usd": 0.000350118,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 4.5,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, arguable, and positioned up front: 'Downtowns should ban private cars, and the sooner the better.' The closing paragraph restates the position with a clear condition (build transit first, phase enforcement honestly), which sharpens rather than muddies the claim. The three-part preview ('popular, practical, and proven') is slightly loose since the body emphasizes health, safety, and equity rather than popularity, but the core position is unmistakable and sustained throughout.",
+        "Evidence": "Evidence is specific and well chosen: the Clean Cities Campaign figure of 300+ European cities with 20-30 percent NO2 reductions, Paris's roughly 45 percent traffic drop, WHO's million-plus annual traffic deaths, the 30 mph versus 20 mph fatality comparison, and a New York pedestrian-zone retail study. Reasoning connects each statistic to a stake (polluted sidewalks, children, pedestrians). The essay also handles counterarguments with real discrimination, conceding the equity objection is 'stronger' than the business one and answering it with concrete remedies. Deductions: sources are named only loosely (no dates, study titles, or links), the New York retail claim is asserted without detail, and the 'popular' claim in the opening is never actually supported.",
+        "Organization": "The structure is clean and easy to follow: thesis, air quality, safety, counterargument and rebuttal, then a concluding reframing ('A city is not a highway with buildings attached'). Paragraphs are unified around single claims, and transitions ('The second argument,' 'Critics respond,' 'The equity objection is stronger') guide the reader. The only weakness is that the opening's 'popular, practical, and proven' triad does not map neatly onto the body's actual sequence, and the concession paragraph packs two distinct objections into one block.",
+        "Mechanics": "Prose is polished and controlled, with varied sentence length, no grammatical errors, and correct punctuation throughout, including the colon in the speed argument and the semicolon-free clean phrasing. Word choice is precise ('traffic violence,' 'delivery windows keep shelves stocked'). The essay sits comfortably within the 250-400 word range."
+      },
+      "needs_review": false,
+      "seconds": 5.87,
+      "cost_usd": 0.000426036,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, arguable, and positioned early: 'American cities should ban private cars from their downtown cores,' followed by a clear preview of three supporting claims (emissions, safety, public space). The conclusion reinforces the position rather than hedging, and the scope is appropriately narrowed to downtown cores.",
+        "Evidence": "Strong, specific evidence: EPA figures on transportation emissions, the Oslo through-traffic removal with pollution and pedestrian data, the 20 vs. 40 mph fatality statistics, and Madrid's cordon results. The counterargument about low-income workers without transit is addressed directly and answered with concrete policy remedies (phasing, delivery and accessibility exemptions, transit expansion). Minor weaknesses: the EPA '58 percent' figure is attributed loosely, the Oslo and Madrid claims lack named sources or dates beyond the year, and the safety statistics are presented without attribution. The evidence is persuasive but would be stronger with cited sources.",
+        "Organization": "Clean, logical structure: hook and thesis, environmental paragraph, safety paragraph, counterargument-and-rebuttal paragraph, and a concluding paragraph that reframes the issue. Transitions are effective ('The environmental case is the strongest,' 'Safety follows the same logic,' 'Skeptics argue'). Each paragraph has a clear controlling idea and stays on it.",
+        "Mechanics": "Prose is polished and error-free. Sentence variety is strong, punctuation (colons, semicolons, dashes) is used correctly, and the voice is confident without being overwrought. No grammatical, spelling, or usage issues detected."
+      },
+      "needs_review": false,
+      "seconds": 3.194,
+      "cost_usd": 0.00035958599999999996,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear, qualified position in the opening paragraph ('On balance, yes: a carefully designed ban would reduce emissions, free up valuable land, and make downtown streets safer') and previews the three supporting lines of argument. The thesis is specific, arguable, and maintained consistently through the conclusion, which reiterates the position with the transit-investment caveat.",
+        "Evidence": "Evidence is varied and relevant: WHO emissions figures, Barcelona's superblocks with a 25 percent traffic reduction, the land-consumption point about surface parking, and NYC DOT data on Broadway retail sales. Counterarguments are addressed directly (small-business concerns, equity/disability and commute burdens) with concrete mitigations such as loading zones, accessible permits, and phased timelines. The essay loses some points because several claims are asserted rather than sourced ('pedestrian zones in Europe consistently report higher foot traffic'), the Barcelona and Broadway figures are not tied to specific studies, and the parking-acreage claim is vague ('in many American downtowns').",
+        "Organization": "The structure is clean and easy to follow: thesis, air-quality argument, economic argument, counterargument and rebuttal, equity concession with mitigation, and a concluding call to action. Paragraphs are unified around a single claim each, and transitions ('Start with the air,' 'The economic argument is also stronger than critics admit,' 'The fairest objection is equity') guide the reader effectively.",
+        "Mechanics": "The prose is polished and error-free, with varied sentence structure, correct punctuation, and consistent formal register. Word choice is precise ('through traffic,' 'phased timeline,' 'expand opportunity'), and there are no grammar, spelling, or usage issues that interfere with meaning."
+      },
+      "needs_review": false,
+      "seconds": 3.316,
+      "cost_usd": 0.00036618599999999995,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The position is stated clearly in the opening sentence and previewed with three supporting reasons, then restated in the conclusion. The thesis is unambiguous and directly answers the prompt.",
+        "Evidence": "Strong use of the EPA 29 percent figure, the 30 vs. 15 mph fatality comparison, and named city examples (Madrid, Milan). The parking/tax-revenue claim is asserted without support, and the Madrid/Milan crash reductions are not quantified or sourced, which weakens the middle body paragraph. The counterargument is acknowledged and answered with concrete safeguards (accessible permits, timed deliveries, transit improvements), which is a genuine strength.",
+        "Organization": "Clear five-paragraph structure with explicit signposting (First, Second, Third), a dedicated counterargument paragraph, and a conclusion that echoes the thesis. Transitions are smooth and the argument progresses logically.",
+        "Mechanics": "Prose is clean and error-free, with varied sentence length and correct punctuation throughout. No grammatical or spelling issues detected."
+      },
+      "needs_review": false,
+      "seconds": 2.608,
+      "cost_usd": 0.000272436,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.5,
+        "Evidence": 7.0,
+        "Organization": 4.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay takes a clear position in favor of a downtown car ban and previews the main lines of support (pollution, safety, people-centered design). The thesis is slightly hedged and qualified ('should think carefully... but I think'), which softens its force, but the position remains unmistakable and is restated in the conclusion.",
+        "Evidence": "The essay offers a cited statistic (American Lung Association, four in ten Americans) and a real-world example (Copenhagen), plus reasoning about pedestrian risk and walkable retail. However, the evidence is thin and sometimes asserted rather than supported: the Copenhagen claim is not explained, the business counterargument is answered with a vague generalization ('stores in walkable areas often do better') and no data, and the disability/fairness point is raised but not tied back to evidence. The counterargument is addressed, which is a strength, but the support needs more specificity.",
+        "Organization": "The essay follows a clear argumentative structure: introduction with thesis, two body paragraphs of reasons, a counterargument paragraph with a rebuttal, a brief concession paragraph, and a conclusion. Transitions ('One reason is,' 'Another reason is,' 'Some people say,' 'Overall') make the progression easy to follow. The concession paragraph on accessibility sits somewhat awkwardly after the rebuttal and could be integrated more smoothly.",
+        "Mechanics": "The prose is clean and readable with correct grammar, punctuation, and spelling throughout. Sentences are varied and appropriate for the assignment. A few constructions are slightly informal or repetitive ('I think,' 'The ban does not have to be total'), but there are no distracting errors."
+      },
+      "needs_review": false,
+      "seconds": 3.144,
+      "cost_usd": 0.00038035200000000003,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 5.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('cities should ban cars downtown') and restated in the conclusion, so the essay takes an unambiguous stance. However, the thesis is thin: it lists two general reasons (environment, danger) without previewing the safety, space, or counterargument elements that follow, and it never specifies the scope (private cars, downtown core) that the prompt asks about.",
+        "Evidence": "Evidence is sparse and mostly generic. The one cited statistic (WHO air pollution deaths) is relevant but not tied to downtown car bans specifically, and the safety and space claims rely on assertion rather than data or concrete examples ('pedestrians get hit,' 'parking lots could become parks'). The counterargument paragraph is the strongest part—it names inconvenience and business concerns and offers transit, bike lanes, and walkability as responses—but the rebuttals are undeveloped and unsupported. No real-world city examples are given.",
+        "Organization": "The essay follows a clear five-paragraph structure with a thesis, three body points, a counterargument paragraph, and a conclusion. Transitions ('First,' 'Second,' 'Third,' 'In conclusion') are mechanical but functional. The counterargument is placed correctly before the conclusion, though the paragraph bundles two objections together and the conclusion merely repeats the introduction rather than synthesizing.",
+        "Mechanics": "The prose is clean and readable with no spelling or punctuation errors and consistent sentence structure. The register is somewhat informal and repetitive ('Cars are bad,' 'That seems like a simple solution,' 'maybe cheaper'), and sentence variety is limited, but nothing impedes comprehension."
+      },
+      "needs_review": false,
+      "seconds": 3.204,
+      "cost_usd": 0.000360252,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 4.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Downtown areas should ban cars') and previews three supporting reasons, and the conclusion restates the position. However, the thesis is a bare assertion with no reasoning or qualification, and the 'I have three reasons for this opinion' framing reads as a list rather than a developed argument.",
+        "Evidence": "Evidence is asserted rather than demonstrated: 'cars release carbon dioxide,' 'many people die from car accidents every year,' and 'parking lots take up space' are generic claims with no statistics, named cities, studies, or concrete examples. The counterargument is acknowledged (convenience, business customers) and briefly rebutted, which earns partial credit, but the rebuttals ('buses can replace cars,' 'walkers spend money too') are unsupported and dismissive rather than reasoned.",
+        "Organization": "The structure is clear and easy to follow: introduction with thesis, three body paragraphs each devoted to one reason, a counterargument paragraph, and a conclusion. Transitions are mechanical ('First,' 'Second,' 'Third') and paragraphs are very short and underdeveloped, but the logical order and signposting are sound.",
+        "Mechanics": "The prose is clean and error-free in grammar, spelling, and punctuation, with complete sentences throughout. Sentence variety is limited and the register is somewhat informal and repetitive ('This is bad,' 'So the problems are not big'), which keeps it just short of full marks."
+      },
+      "needs_review": false,
+      "seconds": 4.846,
+      "cost_usd": 0.00034584599999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('Downtown should ban cars') and restated in the conclusion, but it is asserted rather than framed as a defensible claim, and the opening line 'Cars are bad and they cause problems' is too vague to preview the argument.",
+        "Evidence": "Two reasons are offered (pollution/global warming and pedestrian safety), but support is thin and largely unsupported assertion. The only concrete example is a personal anecdote ('I saw a car almost hit someone'), and claims like 'the air would be clean' and 'cars cause global warming' are stated without data, sources, or explanation. Counterarguments are acknowledged ('Some people like cars because they are fast,' 'Businesses might lose money') but dismissed with 'maybe not' rather than reasoned rebuttal.",
+        "Organization": "There is a recognizable structure: thesis, two body paragraphs marked by 'First' and 'Second,' a brief counterargument paragraph, and a conclusion. However, paragraphs are very short and underdeveloped, transitions are mechanical, and the counterargument is not integrated or answered with substance.",
+        "Mechanics": "Sentences are grammatically correct and easy to follow, with no spelling or punctuation errors. The writing is simple and repetitive in diction ('bad,' 'nice,' 'cleaner'), and the essay falls well short of the 250-400 word requirement, which limits development."
+      },
+      "needs_review": true,
+      "seconds": 4.848,
+      "cost_usd": 0.00033961799999999997,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.5,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 3.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.92,
+        "Organization": 0.9,
+        "Mechanics": 0.88
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('Cars should be banned downtown'), and it is restated in the conclusion. However, the thesis is bare and undeveloped: it offers no reasoning or preview of the argument, and the second sentence ('It is a good idea for the city') merely repeats the claim rather than sharpening it.",
+        "Evidence": "Three reasons are given (air quality/health, safety, space for housing), which shows an attempt at support, but each is asserted rather than evidenced. There are no statistics, no real-world examples of cities that have done this, and no explanation of mechanisms (e.g., how much pollution or how many crashes). The counterargument is acknowledged in one sentence and dismissed with a vague 'they can take the bus,' which does not engage with the objection. The essay is also well under the 250-400 word requirement.",
+        "Organization": "The structure is easy to follow: clear position, three numbered body points, a brief counterargument paragraph, and a conclusion. Transitions ('First,' 'Second,' 'Third,' 'In conclusion') are mechanical but functional. Paragraphs are extremely short and underdeveloped, so the organization is sound in skeleton but thin in substance.",
+        "Mechanics": "Sentences are short and mostly clear, but there are recurring errors: 'If there is no cars' (subject-verb agreement), 'Cars hit people' (overly blunt/generalized), and a comma splice in 'In conclusion I think banning cars is good.' Vocabulary and sentence variety are limited, and the writing reads at a very basic level."
+      },
+      "needs_review": true,
+      "seconds": 3.139,
+      "cost_usd": 0.00036301799999999995,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 1.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.95,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The student takes a clear position (ban cars downtown) and states it explicitly, which satisfies the core of the criterion. However, the thesis is asserted rather than argued, offers no roadmap of supporting reasons, and is framed as 'That is my opinion,' which weakens its argumentative force.",
+        "Evidence": "The essay offers only vague, unsupported claims ('They pollute and cause accidents') with no specific evidence, statistics, examples, or reasoning. No counterargument is addressed at all, which the prompt explicitly required. The submission is also far below the 250-400 word requirement.",
+        "Organization": "There is a minimal logical flow from problem to proposed solution to stated opinion, so the sentences are not random. But at roughly 35 words there is no developed introduction, body, or conclusion, and no paragraph structure to evaluate.",
+        "Mechanics": "The sentences are grammatically correct, punctuated properly, and free of spelling errors. The limited length means there is little opportunity for mechanical error, but what is present is clean."
+      },
+      "needs_review": false,
+      "seconds": 2.695,
+      "cost_usd": 0.00030698400000000005,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.99,
+        "Evidence": 0.99,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay argues that basketball is the best sport, which does not answer the assigned question about banning private cars from downtown cores. No position on the prompt is stated.",
+        "Evidence": "All evidence (Lakers championships, game length, crowd excitement) relates to basketball and is irrelevant to the car-ban question. No evidence, examples, or reasoning about downtown traffic, emissions, or economics is provided, and the counterargument addresses football rather than the assigned topic.",
+        "Organization": "The essay has a recognizable structure—introduction with a claim, body paragraphs, a brief counterargument, and a conclusion—so basic organizational form is present, but it organizes an off-topic argument and does not serve the assigned task.",
+        "Mechanics": "Sentences are clear and grammatically correct with few errors, and the writing is coherent at the sentence level, though the prose is simple and repetitive."
+      },
+      "needs_review": false,
+      "seconds": 2.143,
+      "cost_usd": 0.00027166800000000003,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Downtown should ban private cars') and previews two supporting reasons (environment and safety), which is restated in the conclusion. However, the thesis is a single simple sentence with no acknowledgment of complexity or scope (e.g., exceptions for deliveries or disabled drivers), so it is clear but not especially nuanced or developed.",
+        "Evidence": "Evidence is asserted rather than demonstrated. 'According to some studies' cites no study, no data, and no source; claims about air quality, climate change, and pedestrian danger are generic and unsupported. No concrete examples of cities that have implemented car bans are given. The counterargument paragraph is the strongest part—it identifies real concerns (disabled drivers, deliveries) and offers a partial response (buses, exceptions)—but the response is thin and the essay never explains why the benefits outweigh these costs.",
+        "Organization": "The structure is logical and easy to follow: position, environmental argument, safety argument, counterargument with concession, conclusion. Paragraphs are appropriately separated by function and transitions ('Also,' 'However,' 'In conclusion') guide the reader. The paragraphs are very short and underdeveloped, and the conclusion merely repeats the introduction rather than synthesizing the argument.",
+        "Mechanics": "The prose is clean and error-free: sentences are complete, punctuation and capitalization are correct, and there are no spelling or grammar mistakes. The writing is simple and repetitive in places ('it will help,' 'it is a problem'), which limits stylistic sophistication, but mechanical control is strong."
+      },
+      "needs_review": true,
+      "seconds": 2.999,
+      "cost_usd": 0.000357918,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 4.5,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The opening sentence states an unambiguous position ('Downtowns should ban private cars, and the sooner the better') and previews the line of argument (popular, practical, proven). The closing paragraph restates the position with a clear condition (build transit first, phase enforcement honestly), so the thesis is both clear and qualified rather than merely asserted.",
+        "Evidence": "Strong, specific support: the Clean Cities Campaign figure of 300+ European cities and 20-30% NO2 reductions, Paris's ~45% traffic drop, WHO's million-plus annual traffic deaths, and the 30 mph vs. 20 mph fatality comparison. The New York pedestrian-zone retail finding addresses the business counterargument, and the essay concedes the equity objection is 'stronger' before offering concrete remedies (frequent buses, protected bike lanes, accessible permits). Minor weaknesses: sources are named but not dated or cited in detail, the retail claim is asserted without a study name, and the 'removes the risk almost entirely' line slightly overstates what the evidence shows.",
+        "Organization": "Clean argumentative architecture: thesis, air-quality argument, safety argument, counterargument paragraph that distinguishes a weak objection from a strong one, then a concluding paragraph that reframes the issue and restates the conditional position. Transitions ('The evidence is not hard to find,' 'Safety is the second argument,' 'Critics respond') guide the reader. The counterargument paragraph is slightly compressed, handling two objections in one short block, but the logic remains easy to follow.",
+        "Mechanics": "Prose is polished and essentially error-free, with varied sentence length, correct punctuation of the numerical ranges and percentages, and consistent tense. Word choice is precise ('traffic violence,' 'delivery windows,' 'phases enforcement honestly'), and the closing metaphor ('A city is not a highway with buildings attached') is effective without being overwrought."
+      },
+      "needs_review": false,
+      "seconds": 5.543,
+      "cost_usd": 0.000394236,
+      "repeat": 1,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, arguable, and positioned early: 'American cities should ban private cars from their downtown cores,' followed by a clear preview of three supporting reasons (emissions, safety, public space). The conclusion reinforces the position rather than hedging, and the scope is appropriately narrowed to downtown cores.",
+        "Evidence": "Evidence is specific and varied: EPA figures on transportation emissions, the Oslo through-traffic removal, pedestrian survival rates at 20 vs. 40 mph, and Madrid's cordon restrictions. The counterargument about low-income workers without transit is addressed directly and answered with concrete mitigations (phasing, delivery and accessibility exemptions, transit expansion). Minor weaknesses: the EPA statistic is asserted without a citation, the Oslo and Madrid claims are vague ('measurable drop,' 'associated with'), and the safety statistics lack a source, which slightly weakens verifiability.",
+        "Organization": "The essay follows a clean argumentative structure: hook and thesis, one paragraph per supporting reason with topic sentences, a dedicated counterargument-and-rebuttal paragraph, and a conclusion that reframes the issue. Transitions ('The environmental case is the strongest,' 'Safety follows the same logic,' 'Skeptics argue') make the progression easy to follow.",
+        "Mechanics": "Prose is polished and error-free, with varied sentence structure, correct punctuation (including semicolons and colons used properly), and consistent formal register. No spelling, grammar, or agreement issues are evident."
+      },
+      "needs_review": false,
+      "seconds": 2.703,
+      "cost_usd": 0.00033318599999999996,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The thesis is explicit, qualified, and positioned in the opening paragraph: a carefully designed ban would reduce emissions, free land, and improve safety, with benefits outweighing costs. The concession ('not costless') signals an argumentative stance rather than mere description, and the conclusion reinforces the position with a clear call to action.",
+        "Evidence": "The essay uses specific, relevant evidence: WHO figures on transport emissions, Barcelona's superblocks with a 25 percent traffic reduction, the land-area comparison for surface parking, and New York's Broadway closure with rising retail sales. Counterarguments on small-business harm and equity are addressed directly, with delivery windows and accessible permits as responses. The evidence is somewhat thin in places—the WHO statistic is broad and the Broadway and European pedestrian-zone claims are asserted without named studies or dates—so the support is strong but not fully developed.",
+        "Organization": "The structure is clean and easy to follow: thesis, air quality, economics, counterargument on business, counterargument on equity, and a concluding call to action. Each body paragraph opens with a clear topic sentence, and transitions ('Start with the air,' 'The economic argument is also stronger,' 'The fairest objection') guide the reader. The progression from benefits to objections to a qualified conclusion is logical.",
+        "Mechanics": "The prose is polished and error-free. Sentences are varied in length and structure, punctuation is correct, and word choice is precise ('surface parking covers more acreage than offices,' 'streets as storage for private cars'). No grammatical, spelling, or formatting issues appear."
+      },
+      "needs_review": false,
+      "seconds": 2.772,
+      "cost_usd": 0.000355986,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.95,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states an unambiguous position in the opening sentence ('Private cars should be banned from downtown areas') and previews three supporting reasons, then restates the position in the conclusion. The thesis is clear, arguable, and sustained throughout.",
+        "Evidence": "Evidence is specific and relevant: the EPA 29 percent transportation emissions figure, the 30 mph versus 15 mph fatality comparison, named examples (Madrid, Milan), and a land-use argument about parking lots. The counterargument about rural drivers and people with disabilities is acknowledged and answered with concrete safeguards (accessible permits, timed deliveries, transit improvements). However, some claims are asserted rather than sourced—the Madrid/Milan crash reductions and the tax-revenue claim about parking lots lack citation—and the parking-to-housing reasoning is somewhat compressed.",
+        "Organization": "The essay follows a clean five-part structure: thesis, three body paragraphs each opening with a clear signpost ('First,' 'Second,' 'Third'), a counterargument paragraph with a concession and rebuttal, and a concluding paragraph. Transitions are smooth and each paragraph stays focused on one claim.",
+        "Mechanics": "The prose is clean and error-free, with varied sentence structure, correct punctuation, and consistent formal register. No grammatical, spelling, or usage issues are apparent."
+      },
+      "needs_review": false,
+      "seconds": 2.554,
+      "cost_usd": 0.00031443599999999997,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.5,
+        "Evidence": 6.5,
+        "Organization": 4.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay takes a clear position in favor of a downtown car ban and previews the main lines of support (pollution, safety, people-centered design). The thesis is slightly hedged and qualified ('should think carefully,' 'if it is done carefully'), which weakens its force a little, but the stance is unmistakable and sustained throughout.",
+        "Evidence": "The essay offers some real support: a cited statistic from the American Lung Association, the Copenhagen example, and a reasoned claim that walkable areas benefit shops. However, the evidence stays general and thin. The statistic is about national air quality rather than downtown traffic specifically, Copenhagen is named without any concrete outcome or data, and the business counterargument is answered with an unsupported generalization ('stores in walkable areas often do better'). The disability/fairness point is raised but not developed with evidence. More specific, sourced examples would strengthen the argument considerably.",
+        "Organization": "The structure is clear and logical: introduction with thesis, body paragraphs on pollution and safety, a counterargument paragraph with a rebuttal, an additional fairness consideration, and a concluding summary. Transitions ('One reason,' 'Another reason,' 'Some people say,' 'Overall') guide the reader effectively. The fairness paragraph sits somewhat awkwardly after the rebuttal, but the overall progression is easy to follow.",
+        "Mechanics": "The prose is clean and readable with virtually no errors in grammar, punctuation, or spelling. Sentences are varied and appropriately formal for an argumentative essay. A few sentences are short and simple, and the vocabulary is somewhat plain, but the writing is mechanically sound."
+      },
+      "needs_review": false,
+      "seconds": 2.924,
+      "cost_usd": 0.000358152,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 4.0,
+        "Organization": 4.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('cities should ban cars downtown') and previews three supporting reasons (environment, safety, space), which is restated in the conclusion. However, the thesis is a single simple sentence with no acknowledgment of the complexity of the issue, and the preview is somewhat generic rather than a precise, arguable claim.",
+        "Evidence": "Evidence is thin and largely generic. The only cited source is a vague WHO statistic about air pollution deaths that is not tied specifically to downtown car bans, and the safety and space arguments rely on assertions ('pedestrians get hit,' 'parking lots could become parks') without data or concrete examples of cities that have implemented bans. The counterargument paragraph is the strongest part, addressing inconvenience and business concerns, but the rebuttals ('the city can add more buses,' 'walkable areas can be popular') are speculative and unsupported.",
+        "Organization": "The essay is clearly organized with an introduction, three body paragraphs marked by 'First,' 'Second,' and 'Third,' a counterargument paragraph, and a conclusion. Transitions are functional and the structure is easy to follow, though the paragraphs are short and the counterargument is somewhat compressed into a single paragraph rather than fully developed.",
+        "Mechanics": "The prose is clean and readable with correct grammar, punctuation, and spelling throughout. Sentences are simple and occasionally repetitive ('That seems like a simple solution'), and the vocabulary is basic, but there are no mechanical errors that impede understanding."
+      },
+      "needs_review": false,
+      "seconds": 2.729,
+      "cost_usd": 0.00033025199999999995,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 4.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('Downtown areas should ban cars') and is restated in the conclusion. However, the thesis is a bare assertion with no preview of reasoning or acknowledgment of the complexity of the issue, and the 'three reasons' framing is mechanical rather than argumentative.",
+        "Evidence": "Reasons are relevant (pollution, pedestrian safety, land use) but remain generic and unsupported. Claims like 'Many people die from car accidents every year' and 'cars release carbon dioxide' are asserted without data, specific cities, or studies. The counterargument is named (convenience, business customers) but dismissed in two sentences with unsupported assertions ('buses can replace cars,' 'walkers spend money too') rather than reasoned rebuttal.",
+        "Organization": "The essay has a clear introduction, three body paragraphs, a counterargument paragraph, and a conclusion, with sensible transitions ('First,' 'Second,' 'Third,' 'In conclusion'). The structure is easy to follow, though the formulaic enumeration and very short paragraphs limit depth of development.",
+        "Mechanics": "Sentences are grammatically correct and punctuation is clean; there are no spelling or agreement errors. The prose is simple and repetitive in places ('This is bad,' 'This will help'), and word choice is basic, but the writing is error-free."
+      },
+      "needs_review": false,
+      "seconds": 2.591,
+      "cost_usd": 0.00031644599999999996,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.5,
+        "Evidence": 3.0,
+        "Organization": 3.5,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('Downtown should ban cars') and restated in the conclusion, which satisfies the basic requirement of a defensible claim. However, the thesis is asserted rather than framed as an argument, and the opening line ('Cars are bad and they cause problems') is vague and does not preview the two reasons developed in the body. A stronger thesis would name the specific harms (air quality, pedestrian safety) and signal the scope of the claim.",
+        "Evidence": "The essay offers only generic assertions ('cars pollute the air,' 'cars cause global warming') and one anecdotal observation ('I saw a car almost hit someone downtown'). There are no statistics, no named cities or real-world examples of car-free downtowns, no cited research, and no reasoning connecting the claims to the conclusion. The counterargument paragraph is the strongest part: it acknowledges that people value speed and that businesses might lose money, but it dismisses both in a single sentence ('maybe not') without evidence or rebuttal. The essay also falls short of the 250-400 word requirement, which limits the room for developed support.",
+        "Organization": "The structure is functional and easy to follow: a thesis, two body paragraphs introduced by 'First' and 'Second,' a counterargument paragraph, and a conclusion. Paragraphs are focused on single ideas. However, the transitions are mechanical, the counterargument is buried in a short paragraph that also introduces a new point about exercise, and the conclusion merely repeats the introduction rather than synthesizing the argument. The essay would benefit from a clearer rebuttal structure and a conclusion that draws the reasoning together.",
+        "Mechanics": "The prose is clean and readable with no spelling, punctuation, or grammar errors. Sentences are complete and correctly formed. The writing is simple and repetitive in places ('bad,' 'nice,' 'clean'), and the register is informal for an academic argument, but the mechanical execution itself is essentially error-free."
+      },
+      "needs_review": true,
+      "seconds": 3.087,
+      "cost_usd": 0.000408018,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.5,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 3.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.9,
+        "Mechanics": 0.85
+      },
+      "justification": {
+        "Thesis": "The position is clear and stated up front ('Cars should be banned downtown'), and it is restated in the conclusion. However, the thesis is bare and undeveloped: it offers no reasoning or preview of the argument, and the second sentence ('It is a good idea for the city') merely repeats the claim rather than sharpening it.",
+        "Evidence": "Three reasons are given (air quality, safety, space), which shows an attempt at support, but each is asserted rather than evidenced. There are no statistics, no real-world examples of cities that have done this, and no explanation of mechanisms (e.g., how much pollution cars cause, how many pedestrian injuries occur). The counterargument is acknowledged in one sentence and dismissed with a vague solution ('they can take the bus') without addressing feasibility, cost, or residents with disabilities. The essay is also well under the 250-400 word requirement.",
+        "Organization": "The structure is clear and easy to follow: thesis, three body points marked by 'First/Second/Third,' a counterargument paragraph, and a conclusion. Transitions are mechanical and repetitive, and the paragraphs are extremely short, but the logical order is sound and the reader never loses the thread.",
+        "Mechanics": "Sentences are generally clear and readable, but there are recurring errors: subject-verb agreement ('If there is no cars'), an unclear pronoun reference ('This is good for health'), and a comma splice ('Some people need cars but they can take the bus'). The prose is also overly simple and repetitive, with short choppy sentences throughout."
+      },
+      "needs_review": true,
+      "seconds": 3.035,
+      "cost_usd": 0.000357618,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 3.0,
+        "Evidence": 1.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.95,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The student takes a clear position (ban cars downtown) and states it explicitly, which satisfies the core of the criterion. However, the thesis is asserted rather than argued, offers no roadmap of supporting reasons, and is framed as 'That is my opinion,' which weakens its argumentative force.",
+        "Evidence": "The essay offers only vague, unsupported claims ('They pollute and cause accidents') with no specific evidence, statistics, examples, or reasoning. No counterargument is addressed at all, which the prompt explicitly requires. The submission is far below the 250-400 word requirement.",
+        "Organization": "The sentences follow a loose logical order (problem, claim, conclusion), so there is minimal structure. But there are no distinct paragraphs, no developed body, and no counterargument section, so the essay lacks the organizational elements expected of an argumentative piece.",
+        "Mechanics": "The few sentences present are grammatically correct with proper punctuation and no spelling errors. The score is limited only because the sample is too short to demonstrate control of more complex sentence structures."
+      },
+      "needs_review": false,
+      "seconds": 2.376,
+      "cost_usd": 0.00029498400000000003,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.99,
+        "Evidence": 0.99,
+        "Organization": 0.95,
+        "Mechanics": 0.95
+      },
+      "justification": {
+        "Thesis": "The essay argues that basketball is the best sport, which does not answer the assigned question about banning private cars from downtown cores. No position on the prompt is stated.",
+        "Evidence": "All supporting details (Lakers championships, game length, crowd atmosphere) relate to basketball and are irrelevant to the car-ban question. No evidence or examples address downtown traffic, pollution, safety, or economics, and the counterargument about football is off-topic.",
+        "Organization": "The paragraphing is functional: an introduction with a claim, two body paragraphs, a counterargument paragraph, and a conclusion. However, the structure serves an unrelated topic, so it cannot organize an argument for the assigned prompt.",
+        "Mechanics": "Sentences are clear and grammatically correct with few errors, and the writing is easy to follow. Minor issues include repetitive phrasing and a vague attribution ('According to sports reporters')."
+      },
+      "needs_review": false,
+      "seconds": 2.331,
+      "cost_usd": 0.00027526799999999995,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 3.0,
+        "Organization": 4.0,
+        "Mechanics": 4.5
+      },
+      "confidence": {
+        "Thesis": 0.9,
+        "Evidence": 0.9,
+        "Organization": 0.85,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The essay states a clear position in the opening sentence ('Downtown should ban private cars') and previews two supporting reasons (environment and safety), and the conclusion restates the position. However, the thesis is a bare assertion with no reasoning or nuance, and the preview is generic rather than a developed claim.",
+        "Evidence": "Evidence is vague and unsupported: 'According to some studies' cites no study, no data, and no specific city example. Claims about pollution, climate change, and pedestrian danger are asserted rather than demonstrated. The counterargument paragraph is the strongest part, acknowledging car-dependent residents, disabled drivers, and delivery trucks, but the response ('the city should have buses') is undeveloped and the essay never explains how a ban would be implemented or why the benefits outweigh these costs. The essay is also well under the 250-400 word requirement.",
+        "Organization": "The structure is clear and logical: introduction with position, two body paragraphs on environment and safety, a counterargument paragraph, and a conclusion. Paragraphs are focused on single ideas and transitions ('Also,' 'However,' 'In conclusion') guide the reader. The counterargument is somewhat disconnected from the main argument because it is not rebutted or integrated.",
+        "Mechanics": "Sentences are grammatically correct and punctuation is accurate throughout. The prose is very simple and repetitive, with short choppy sentences and limited vocabulary, but there are no errors in grammar, spelling, or punctuation."
+      },
+      "needs_review": true,
+      "seconds": 2.779,
+      "cost_usd": 0.000342318,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 5.0,
+        "Evidence": 8.5,
+        "Organization": 4.5,
+        "Mechanics": 5.0
+      },
+      "confidence": {
+        "Thesis": 0.95,
+        "Evidence": 0.85,
+        "Organization": 0.9,
+        "Mechanics": 0.9
+      },
+      "justification": {
+        "Thesis": "The position is unmistakable from the first sentence ('Downtowns should ban private cars, and the sooner the better') and is reinforced by a three-part roadmap ('popular, practical, and proven'). The closing paragraph restates the claim with a clear condition (build transit first, phase enforcement), so the thesis is both clear and qualified rather than merely asserted.",
+        "Evidence": "Evidence is specific and varied: the Clean Cities Campaign figure of 300+ European cities and 20-30% NO2 reductions, Paris's ~45% traffic drop, WHO's million-plus annual traffic deaths, the 30 mph vs. 20 mph fatality comparison, and a New York pedestrian-zone retail study. Reasoning links each statistic to a stake (polluted sidewalks, child safety, business vitality). Two counterarguments are addressed, and the equity objection is handled with concrete remedies (frequent buses, protected bike lanes, accessible permits). The essay stops short of top marks because sources are named only loosely (no dates, study authors, or links), the New York retail claim is asserted without detail, and the 'popular' claim in the opening is never actually supported.",
+        "Organization": "The structure is easy to follow: thesis, air-quality argument, safety argument, counterargument paragraph that concedes the equity point while rebutting the business point, then a conclusion that returns to the thesis with a condition. Transitions ('The evidence is not hard to find,' 'Safety is the second argument,' 'Critics respond') do the work cleanly. The concession-then-rebuttal move inside the counterargument paragraph is well executed, though the paragraph carries two distinct objections and could have been split for clarity.",
+        "Mechanics": "The prose is clean and controlled throughout, with no errors in grammar, punctuation, or spelling. Sentence variety is strong, including effective short declaratives ('Speed is the key variable') and a memorable closing image ('A city is not a highway with buildings attached'). Word count sits comfortably within the 250-400 range."
+      },
+      "needs_review": false,
+      "seconds": 3.589,
+      "cost_usd": 0.000442836,
+      "repeat": 2,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    }
+  ]
+}

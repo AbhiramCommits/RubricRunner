@@ -1,31 +1,34 @@
-"""Offline eval harness.
+"""Score prompt versions against the reference grades (which an AI model wrote).
 
-Grades the reference set (labeled by an AI model) with the deterministic MockProvider through the
-same prompt registry and validation path used in production, then writes metrics.
+It uses the same prompts and validator as production and needs no database.
 
-Usage (from the repo root, after `make seed`):
-    PYTHONPATH=api python eval/run_eval.py --prompt-versions v1_basic,v2_criterion_anchored
+    PYTHONPATH=api python eval/run_eval.py                                    # mock, for CI
+    PYTHONPATH=api python eval/run_eval.py --provider deepseek --repeats 3    # DEEPSEEK_API_KEY
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "api"))
 
-from sqlalchemy import select  # noqa: E402
+import seed
+from app.config import get_settings
+from app.grading.grader import MAX_ATTEMPTS, GradingError, review_reasons, run_grading
+from app.grading.prompts import REGISTRY
+from app.grading.providers import DeepSeekProvider, build_provider
 
-from app.db import SessionLocal  # noqa: E402
-from app.grading.grader import run_grading  # noqa: E402
-from app.grading.providers import MockProvider  # noqa: E402
-from app.models import Assignment, Submission  # noqa: E402
-from eval.metrics import (  # noqa: E402
+from eval.metrics import (
     needs_review_stats,
     overall_mae,
     pearson,
@@ -37,6 +40,9 @@ from eval.metrics import (  # noqa: E402
 
 GOLD_PATH = ROOT / "eval" / "data" / "gold_scores.json"
 RESULTS_DIR = ROOT / "eval" / "results"
+
+# DeepSeek flash, US dollars per million tokens, off-peak on 2026-12-27.
+PRICE = {"input": 0.15, "cached": 0.003, "output": 0.60}
 
 
 @dataclass
@@ -60,214 +66,187 @@ def load_gold() -> dict[str, object]:
 
 
 def load_assignment() -> AssignmentSnapshot:
-    gold = load_gold()
-    title = str(gold["assignment"])
-    with SessionLocal() as session:
-        assignment = session.scalars(
-            select(Assignment).where(Assignment.title == title).order_by(Assignment.id.desc())
-        ).first()
-        if assignment is None:
-            raise SystemExit(
-                f'Assignment "{title}" not found. Run `make seed` before the eval harness.'
-            )
-        submissions = session.scalars(
-            select(Submission).where(Submission.assignment_id == assignment.id)
-        ).all()
-        snapshot = AssignmentSnapshot(
-            title=assignment.title,
+    """The same assignment and essays that `make seed` puts in the database."""
+    return AssignmentSnapshot(
+        title=seed.ASSIGNMENT_TITLE,
+        prompt_text=seed.PROMPT_TEXT,
+        max_points=sum(item[2] for item in seed.RUBRIC),
+        criteria=[CriterionSpec(name, text, points) for name, text, points, _ in seed.RUBRIC],
+        submissions={external_id: essay for external_id, _, essay in seed.STUDENTS},
+    )
+
+
+def grade_one(
+    provider_name: str, version: str, assignment: AssignmentSnapshot, external_id: str
+) -> dict[str, object]:
+    calls: list[dict[str, float]] = []
+    provider = DeepSeekProvider(calls.append) if provider_name == "deepseek" else build_provider(provider_name)
+    row: dict[str, object] = {"external_id": external_id}
+    try:
+        outcome = run_grading(
+            provider=provider,
+            assignment_title=assignment.title,
             prompt_text=assignment.prompt_text,
-            max_points=assignment.max_points,
-            criteria=[
-                CriterionSpec(
-                    name=criterion.name,
-                    description=criterion.description,
-                    max_points=criterion.max_points,
-                )
-                for criterion in assignment.criteria
-            ],
-            submissions={
-                submission.student.external_id: submission.text for submission in submissions
-            },
+            submission_text=assignment.submissions[external_id],
+            criteria=assignment.criteria,
+            prompt_version=version,
         )
-    return snapshot
+    except GradingError as error:
+        row |= {"attempts": 0, "rejections": [str(error)]}
+    else:
+        items = outcome.result.criteria
+        total = sum(item.points for item in items)
+        row |= {
+            "attempts": outcome.attempts,
+            "rejections": list(outcome.rejections),
+            "predicted": {item.criterion_name: float(item.points) for item in items},
+            "confidence": {item.criterion_name: item.confidence for item in items},
+            "justification": {item.criterion_name: item.justification for item in items},
+            "needs_review": bool(
+                review_reasons(outcome.result, total, assignment.max_points, outcome.needed_retry)
+            ),
+        }
+    if calls:
+        row["seconds"] = round(sum(call["seconds"] for call in calls), 3)
+        row["cost_usd"] = sum(call_cost(call) for call in calls)
+    return row
+
+
+def call_cost(call: dict[str, float]) -> float:
+    fresh = call["prompt_tokens"] - call["cached_tokens"]
+    dollars = fresh * PRICE["input"] + call["cached_tokens"] * PRICE["cached"]
+    return (dollars + call["completion_tokens"] * PRICE["output"]) / 1e6
 
 
 def evaluate_version(
-    version: str, assignment: AssignmentSnapshot, gold: dict[str, object]
+    version: str,
+    assignment: AssignmentSnapshot,
+    gold: dict[str, object],
+    provider_name: str = "mock",
+    repeats: int = 1,
 ) -> dict[str, object]:
-    criteria_names = [criterion.name for criterion in assignment.criteria]
+    names = [criterion.name for criterion in assignment.criteria]
     gold_scores = gold["scores"]
     assert isinstance(gold_scores, dict)
+    ids = sorted(gold_scores)
+    jobs = [external_id for _ in range(repeats) for external_id in ids]
+    with ThreadPoolExecutor(1 if provider_name == "mock" else 24) as pool:
+        rows = list(pool.map(lambda i: grade_one(provider_name, version, assignment, i), jobs))
+    for index, row in enumerate(rows):
+        row["repeat"] = index // len(ids)
+        row["gold"] = {k: float(v) for k, v in gold_scores[row["external_id"]].items()}
 
-    provider = MockProvider()
-    predictions: list[dict[str, float]] = []
-    golds: list[dict[str, float]] = []
-    predicted_totals: list[float] = []
-    gold_totals: list[float] = []
-    attempts: list[int] = []
-    flags: list[bool] = []
-    total_errors: list[float] = []
-    rows: list[dict[str, object]] = []
-
-    for external_id, gold_row in sorted(gold_scores.items()):
-        text = assignment.submissions.get(external_id)
-        if text is None:
-            raise SystemExit(f"Gold submission {external_id} is missing; re-run `make seed`.")
-        try:
-            outcome = run_grading(
-                provider=provider,
-                assignment_title=assignment.title,
-                prompt_text=assignment.prompt_text,
-                submission_text=text,
-                criteria=assignment.criteria,
-                prompt_version=version,
-            )
-        except Exception:  # a failed output still counts against rubric adherence
-            attempts.append(0)
-            continue
-
-        predicted = {item.criterion_name: float(item.points) for item in outcome.result.criteria}
-        gold_row_float = {name: float(value) for name, value in gold_row.items()}
-        predictions.append(predicted)
-        golds.append(gold_row_float)
-        predicted_total = sum(predicted.get(name, 0.0) for name in criteria_names)
-        gold_total = sum(gold_row_float.values())
-        predicted_totals.append(predicted_total)
-        gold_totals.append(gold_total)
-        attempts.append(outcome.attempts)
-
-        low_confidence = any(item.confidence < 0.65 for item in outcome.result.criteria)
-        boundary = assignment.max_points * 0.6
-        flagged = low_confidence or abs(predicted_total - boundary) <= 1.0 or outcome.needed_retry
-        flags.append(flagged)
-        total_errors.append(abs(predicted_total - gold_total))
-        rows.append(
-            {
-                "external_id": external_id,
-                "predicted": predicted,
-                "gold": gold_row_float,
-                "predicted_total": predicted_total,
-                "gold_total": gold_total,
-                "needs_review": flagged,
-                "attempts": outcome.attempts,
-            }
-        )
-
-    per_criterion = per_criterion_metrics(predictions, golds, criteria_names)
-    review = needs_review_stats(flags, total_errors)
-    return {
-        "prompt_version": version,
-        "provider": provider.name,
-        "model": provider.model,
-        "n": len(predictions),
-        "criteria": per_criterion,
-        "overall_mae": overall_mae(predictions, golds, criteria_names),
-        "total_score_mae": total_score_mae(predicted_totals, gold_totals),
-        "pearson_total": pearson(predicted_totals, gold_totals),
-        "spearman_total": spearman(predicted_totals, gold_totals),
-        "rubric_adherence_rate": rubric_adherence(attempts),
-        **review,
-        "rows": rows,
-    }
-
-
-def render_summary_markdown(results: list[dict[str, object]]) -> str:
-    criteria: list[str] = []
-    if results:
-        first = results[0]["criteria"]
-        assert isinstance(first, dict)
-        criteria = list(first.keys())
-
-    def table(title: str, metric: str) -> str:
-        header = "| Prompt | " + " | ".join(criteria) + " |"
-        divider = "|---|" + "---|" * len(criteria)
-        rows = []
-        for result in results:
-            metrics = result["criteria"]
-            assert isinstance(metrics, dict)
-            cells = []
-            for criterion in criteria:
-                entry = metrics[criterion]
-                assert isinstance(entry, dict)
-                value = float(entry[metric])
-                cells.append(f"{value:.2f}" if metric == "mae" else f"{value:.0%}")
-            rows.append(f"| `{result['prompt_version']}` | " + " | ".join(cells) + " |")
-        return f"### {title}\n\n{header}\n{divider}\n" + "\n".join(rows) + "\n"
-
-    aggregate_header = (
-        "| Prompt | n | Overall MAE | Total-score MAE | Pearson | Spearman | "
-        "Rubric adherence | Needs-review rate | Flagged & off >1 |"
+    graded: list[dict[str, Any]] = [row for row in rows if row["attempts"]]
+    predictions = [row["predicted"] for row in graded]
+    golds = [row["gold"] for row in graded]
+    totals = [sum(p[name] for name in names) for p in predictions]
+    gold_totals = [sum(g.values()) for g in golds]
+    errors = [abs(a - b) for a, b in zip(totals, gold_totals, strict=True)]
+    model_calls = sum(
+        row["attempts"] or MAX_ATTEMPTS for row in rows if isinstance(row["attempts"], int)
     )
-    aggregate_divider = "|---|---|---|---|---|---|---|---|---|"
-    aggregate_rows = []
-    for result in results:
-        aggregate_rows.append(
-            "| `{}` | {} | {:.2f} | {:.2f} | {:.3f} | {:.3f} | {:.0%} | {:.0%} | {:.0%} |".format(
-                result["prompt_version"],
-                result["n"],
-                float(result["overall_mae"]),
-                float(result["total_score_mae"]),
-                float(result["pearson_total"]),
-                float(result["spearman_total"]),
-                float(result["rubric_adherence_rate"]),
-                float(result["flagged_rate"]),
-                float(result["flagged_precision"]),
-            )
+    rejected = sum(
+        MAX_ATTEMPTS if not row["attempts"] else int(str(row["attempts"])) - 1 for row in rows
+    )
+    spread: dict[str, list[dict[str, float]]] = {}
+    for row in graded:
+        spread.setdefault(row["external_id"], []).append(row["predicted"])
+    changed = sum(len({p[name] for p in runs}) > 1 for runs in spread.values() for name in names)
+    provider, model = provider_name, "mock"
+    if provider_name == "deepseek":
+        model = get_settings().deepseek_model
+    result: dict[str, object] = {
+        "prompt_version": version,
+        "provider": provider,
+        "model": model,
+        "n": len(graded),
+        "repeats": repeats,
+        "criteria": per_criterion_metrics(predictions, golds, names),
+        "overall_mae": overall_mae(predictions, golds, names),
+        "total_score_mae": total_score_mae(totals, gold_totals),
+        "total_score_bias": round(
+            sum(a - b for a, b in zip(totals, gold_totals, strict=True)) / len(totals), 4
+        ),
+        "pearson_total": pearson(totals, gold_totals),
+        "spearman_total": spearman(totals, gold_totals),
+        "rubric_adherence_rate": rubric_adherence(int(str(row["attempts"])) for row in rows),
+        "model_calls": model_calls,
+        "rejected_outputs": rejected,
+        "scores_that_changed_between_repeats": f"{changed} of {len(ids) * len(names)}",
+        **needs_review_stats([row["needs_review"] for row in graded], errors),
+    }
+    seconds = sorted(float(str(row["seconds"])) for row in rows if "seconds" in row)
+    if seconds:
+        result["p50_seconds"] = round(statistics.median(seconds), 2)
+        result["max_seconds"] = round(seconds[-1], 2)
+        result["usd_per_submission"] = round(
+            sum(float(str(row["cost_usd"])) for row in rows) / len(rows), 6
         )
+    result["rows"] = rows
+    return result
 
-    parts = [
-        "# RubricRunner eval summary",
+
+def render_summary_markdown(results: list[dict[str, Any]]) -> str:
+    criteria = list(results[0]["criteria"])
+    model = f"{results[0]['provider']}, {results[0]['model']}"
+    lines = [
+        "# RubricRunner evaluation",
         "",
-        "Generated by `eval/run_eval.py` with the deterministic MockProvider against the 12 "
-        "submissions labeled by an AI model. The same prompt registry and GradeResult validator are "
-        "used as in production.",
-        "",
-        table("Per-criterion exact-match agreement", "exact_match_rate"),
-        table("Per-criterion within-1-point agreement", "within_1_rate"),
-        table("Per-criterion MAE", "mae"),
-        "### Aggregate metrics",
-        "",
-        aggregate_header,
-        aggregate_divider,
-        *aggregate_rows,
-        "",
-        "`Flagged & off >1` = among submissions the confidence gate flagged for review, the "
-        "share whose predicted total was more than 1 point from the human total.",
-        "",
+        f"Provider: {model}. Reference: 12 essays scored by an AI model, not by a teacher.",
     ]
-    return "\n".join(parts)
+
+    def table(title: str, headers: list[str], cells: Callable[[dict[str, Any]], list[str]]) -> None:
+        lines.extend(["", f"### {title}", "", "| Prompt | " + " | ".join(headers) + " |"])
+        lines.append("|" + "---|" * (len(headers) + 1))
+        for result in results:
+            row = " | ".join(cells(result))
+            lines.append(f"| `{result['prompt_version']}` | {row} |")
+
+    for title, metric, form in (
+        ("Exact match", "exact_match_rate", ".0%"),
+        ("Within 1 point", "within_1_rate", ".0%"),
+        ("Mean absolute error", "mae", ".2f"),
+    ):
+        table(title, criteria, lambda r, m=metric, f=form: [format(r["criteria"][c][m], f) for c in criteria])  # type: ignore[misc]
+    table(
+        "All criteria",
+        ["Graded", "Criterion error", "Total error", "Total bias", "Spearman", "Rejected outputs",
+         "Scores that changed between repeats", "Sent to review", "Sent to review and off by more than 1"],
+        lambda r: [
+            str(r["n"]), f"{r['overall_mae']:.2f}", f"{r['total_score_mae']:.2f}",
+            f"{r['total_score_bias']:+.2f}", f"{r['spearman_total']:.3f}",
+            f"{r['rejected_outputs']} of {r['model_calls']}",
+            r["scores_that_changed_between_repeats"], f"{r['flagged_rate']:.0%}",
+            f"{r['flagged_precision']:.0%}",
+        ],
+    )
+    if "p50_seconds" in results[0]:
+        table(
+            "Speed and cost",
+            ["Median time", "Longest time", "Cost per 1,000 essays"],
+            lambda r: [f"{r['p50_seconds']:.1f} s", f"{r['max_seconds']:.1f} s", f"${1000 * r['usd_per_submission']:.2f}"],
+        )
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the offline RubricRunner eval")
-    parser.add_argument(
-        "--prompt-versions",
-        default="v1_basic,v2_criterion_anchored",
-        help="Comma-separated prompt versions from the production registry",
-    )
+    parser = argparse.ArgumentParser(description="Score prompt versions against the reference grades")
+    parser.add_argument("--prompt-versions", default=",".join(REGISTRY))
+    parser.add_argument("--provider", choices=["mock", "deepseek"], default="mock")
+    parser.add_argument("--repeats", type=int, default=1)
     args = parser.parse_args()
     versions = [item.strip() for item in args.prompt_versions.split(",") if item.strip()]
 
-    gold = load_gold()
-    assignment = load_assignment()
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    results: list[dict[str, object]] = []
+    gold, assignment = load_gold(), load_assignment()
+    folder = RESULTS_DIR / ("mock" if args.provider == "mock" else get_settings().deepseek_model)
+    folder.mkdir(parents=True, exist_ok=True)
+    results = []
     for version in versions:
-        result = evaluate_version(version, assignment, gold)
+        result = evaluate_version(version, assignment, gold, args.provider, args.repeats)
         results.append(result)
-        (RESULTS_DIR / f"{version}.json").write_text(json.dumps(result, indent=2) + "\n")
-        print(
-            f"{version}: n={result['n']} overall_mae={result['overall_mae']:.2f} "
-            f"total_mae={result['total_score_mae']:.2f} "
-            f"spearman={result['spearman_total']:.3f} "
-            f"adherence={result['rubric_adherence_rate']:.0%} "
-            f"needs_review={result['flagged_rate']:.0%}"
-        )
-
+        (folder / f"{version}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     summary = render_summary_markdown(results)
-    (RESULTS_DIR / "summary.md").write_text(summary)
-    print(f"Wrote {RESULTS_DIR / 'summary.md'}")
+    (folder / "summary.md").write_text(summary)
     print(summary)
 
 
