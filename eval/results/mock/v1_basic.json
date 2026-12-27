@@ -1,0 +1,420 @@
+{
+  "prompt_version": "v1_basic",
+  "provider": "mock",
+  "model": "mock",
+  "n": 12,
+  "repeats": 1,
+  "criteria": {
+    "Thesis": {
+      "n": 12.0,
+      "exact_match_rate": 0.1667,
+      "within_1_rate": 0.5833,
+      "mae": 1.5
+    },
+    "Evidence": {
+      "n": 12.0,
+      "exact_match_rate": 0.0,
+      "within_1_rate": 0.25,
+      "mae": 2.1667
+    },
+    "Organization": {
+      "n": 12.0,
+      "exact_match_rate": 0.3333,
+      "within_1_rate": 0.9167,
+      "mae": 0.75
+    },
+    "Mechanics": {
+      "n": 12.0,
+      "exact_match_rate": 0.4167,
+      "within_1_rate": 1.0,
+      "mae": 0.5833
+    }
+  },
+  "overall_mae": 1.25,
+  "total_score_mae": 4.0,
+  "total_score_bias": -3.5,
+  "pearson_total": 0.9144,
+  "spearman_total": 0.9178,
+  "rubric_adherence_rate": 1.0,
+  "model_calls": 12,
+  "rejected_outputs": 0,
+  "scores_that_changed_between_repeats": "0 of 48",
+  "flagged": 11.0,
+  "flagged_rate": 0.9167,
+  "flagged_off_by_more_than_1": 10.0,
+  "flagged_precision": 0.9091,
+  "rows": [
+    {
+      "external_id": "S01",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.77,
+        "Evidence": 0.6,
+        "Organization": 0.86,
+        "Mechanics": 0.6
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 4/5.",
+        "Evidence": "Uses 6 evidence marker(s) and 14 numeric detail(s); rubric-language coverage is 0%. Awarded 6/10.",
+        "Organization": "Contains 5 paragraph(s) with 5.0 depth units, 3 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 18.8 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 5.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S02",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.77,
+        "Evidence": 0.6,
+        "Organization": 0.83,
+        "Mechanics": 0.6
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 4/5.",
+        "Evidence": "Uses 9 evidence marker(s) and 4 numeric detail(s); rubric-language coverage is 0%. Awarded 6/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.7 depth units, 2 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 15.3 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    },
+    {
+      "external_id": "S04",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.77,
+        "Evidence": 0.85,
+        "Organization": 0.86,
+        "Mechanics": 0.6
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 4/5.",
+        "Evidence": "Uses 5 evidence marker(s) and 6 numeric detail(s); rubric-language coverage is 0%. Awarded 6/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.7 depth units, 3 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 14.7 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 7.0,
+        "Organization": 4.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S06",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 4.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.77,
+        "Evidence": 0.88,
+        "Organization": 0.83,
+        "Mechanics": 0.6
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 4/5.",
+        "Evidence": "Uses 2 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 4/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.3 depth units, 2 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 11.9 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S08",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 4.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.62,
+        "Evidence": 0.88,
+        "Organization": 0.68,
+        "Mechanics": 0.94
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 2 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 4/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.7 depth units, 4 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 9.5 words, 1 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S10",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.68,
+        "Evidence": 0.95,
+        "Organization": 0.78,
+        "Mechanics": 0.93
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 0 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 0/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.7 depth units, 4 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 6.6 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": false,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 3.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S12",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.69,
+        "Evidence": 0.83,
+        "Organization": 0.69,
+        "Mechanics": 0.55
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 0 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 0/10.",
+        "Organization": "Contains 5 paragraph(s) with 4.3 depth units, 2 structural transition(s), counterargument=False, conclusion=False. Awarded 2/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 7.5 words, 1 typo signal(s). Awarded 3/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 3.0,
+        "Organization": 2.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S14",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 0.0,
+        "Organization": 3.0,
+        "Mechanics": 3.0
+      },
+      "confidence": {
+        "Thesis": 0.72,
+        "Evidence": 0.8,
+        "Organization": 0.67,
+        "Mechanics": 0.54
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 0 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 0/10.",
+        "Organization": "Contains 6 paragraph(s) with 5.0 depth units, 4 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 6.2 words, 1 typo signal(s). Awarded 3/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 2.0,
+        "Evidence": 2.0,
+        "Organization": 2.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S16",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 2.0,
+        "Evidence": 0.0,
+        "Organization": 0.0,
+        "Mechanics": 2.0
+      },
+      "confidence": {
+        "Thesis": 0.35,
+        "Evidence": 0.47,
+        "Organization": 0.39,
+        "Mechanics": 0.46
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 2/5.",
+        "Evidence": "Uses 0 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 0/10.",
+        "Organization": "Contains 1 paragraph(s) with 1.0 depth units, 0 structural transition(s), counterargument=False, conclusion=False. Awarded 0/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 6.2 words, 0 typo signal(s). Awarded 2/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 1.0,
+        "Organization": 1.0,
+        "Mechanics": 2.0
+      }
+    },
+    {
+      "external_id": "S17",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 4.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.68,
+        "Evidence": 0.55,
+        "Organization": 0.8,
+        "Mechanics": 0.82
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 2 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 4/10.",
+        "Organization": "Contains 4 paragraph(s) with 3.7 depth units, 1 structural transition(s), counterargument=False, conclusion=False. Awarded 2/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 10.3 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 1.0,
+        "Evidence": 2.0,
+        "Organization": 1.0,
+        "Mechanics": 3.0
+      }
+    },
+    {
+      "external_id": "S19",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 0.0,
+        "Evidence": 4.0,
+        "Organization": 2.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.69,
+        "Evidence": 0.55,
+        "Organization": 0.69,
+        "Mechanics": 0.63
+      },
+      "justification": {
+        "Thesis": "The opening does not make a clear, arguable claim. Awarded 0/5.",
+        "Evidence": "Uses 2 evidence marker(s) and 0 numeric detail(s); rubric-language coverage is 0%. Awarded 4/10.",
+        "Organization": "Contains 5 paragraph(s) with 4.7 depth units, 2 structural transition(s), counterargument=False, conclusion=False. Awarded 2/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 7.2 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 3.0,
+        "Evidence": 5.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      }
+    },
+    {
+      "external_id": "S21",
+      "attempts": 1,
+      "rejections": [],
+      "predicted": {
+        "Thesis": 4.0,
+        "Evidence": 6.0,
+        "Organization": 3.0,
+        "Mechanics": 4.0
+      },
+      "confidence": {
+        "Thesis": 0.77,
+        "Evidence": 0.6,
+        "Organization": 0.86,
+        "Mechanics": 0.6
+      },
+      "justification": {
+        "Thesis": "The opening states a debatable position. Awarded 4/5.",
+        "Evidence": "Uses 8 evidence marker(s) and 13 numeric detail(s); rubric-language coverage is 0%. Awarded 6/10.",
+        "Organization": "Contains 5 paragraph(s) with 4.7 depth units, 3 structural transition(s), counterargument=False, conclusion=False. Awarded 3/5.",
+        "Mechanics": "Mechanics proxy: 100% of sentences capitalized, average sentence 14.8 words, 0 typo signal(s). Awarded 4/5."
+      },
+      "needs_review": true,
+      "repeat": 0,
+      "gold": {
+        "Thesis": 5.0,
+        "Evidence": 9.0,
+        "Organization": 4.0,
+        "Mechanics": 5.0
+      }
+    }
+  ]
+}

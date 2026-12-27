@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 
@@ -42,6 +42,27 @@ ANCHOR_LIBRARY: dict[str, list[tuple[float, str]]] = {
     ],
 }
 
+# v3 adds a level below full marks where v2 gave full marks too easily.
+STRICTER_ANCHORS: dict[str, list[tuple[float, str]]] = {
+    **ANCHOR_LIBRARY,
+    "organization": [
+        (0.0, "No discernible structure"),
+        (0.4, "A few points in some order, but parts are missing or one sentence long"),
+        (0.6, "All expected parts are there, but formulaic: a list of points (First, Second, "
+              "Third) and a brief counterargument"),
+        (0.8, "All parts are developed and linked, with a counterargument that gets an answer"),
+        (1.0, "Each paragraph builds on the one before it, and the counterargument strengthens "
+              "the case"),
+    ],
+    "mechanics": [
+        (0.0, "Frequent errors impede reading"),
+        (0.4, "Several errors, or almost only short, repeated sentence patterns"),
+        (0.6, "Few errors, but plain and repetitive sentences"),
+        (0.8, "Clean prose with some variety in sentence length and structure"),
+        (1.0, "Clean and varied prose with precise word choice throughout"),
+    ],
+}
+
 DEFAULT_ANCHORS = [
     (0.0, "Does not meet the criterion"),
     (0.5, "Partially meets the criterion"),
@@ -57,8 +78,10 @@ def _criterion_type(name: str) -> str:
     return "generic"
 
 
-def _anchors(name: str, max_points: float) -> list[dict[str, Any]]:
-    library = ANCHOR_LIBRARY.get(_criterion_type(name), DEFAULT_ANCHORS)
+def _anchors(
+    name: str, max_points: float, source: dict[str, list[tuple[float, str]]]
+) -> list[dict[str, Any]]:
+    library = source.get(_criterion_type(name), DEFAULT_ANCHORS)
     return [
         {"points": round(fraction * max_points, 1), "description": description}
         for fraction, description in library
@@ -71,6 +94,9 @@ class PromptTemplate:
     system: str
     user_template: str
     description: str
+    anchor_library: dict[str, list[tuple[float, str]]] = field(
+        default_factory=lambda: ANCHOR_LIBRARY
+    )
 
     def render(
         self,
@@ -88,12 +114,15 @@ class PromptTemplate:
             }
             if anchored:
                 item["description"] = criterion.description
-                item["anchors"] = _anchors(criterion.name, criterion.max_points)
+                item["anchors"] = _anchors(
+                    criterion.name, criterion.max_points, self.anchor_library
+                )
             rubric_items.append(item)
         return (
             self.user_template.replace("__ASSIGNMENT_TITLE__", assignment_title)
             .replace("__PROMPT_TEXT__", prompt_text)
             .replace("__SUBMISSION_TEXT__", submission_text)
+            .replace("__CRITERION_NAMES__", ", ".join(c.name for c in criteria))
             .replace("__RUBRIC_JSON__", json.dumps(rubric_items, indent=2, ensure_ascii=False))
         )
 
@@ -142,6 +171,13 @@ V2_USER = (
     + _RESPONSE_CONTRACT
 )
 
+V3_USER = V2_USER + (
+    "- The criteria array has one object per criterion, in this order: __CRITERION_NAMES__. "
+    "Give only your final score. Never list a criterion twice.\n"
+    "- Full marks are for the top anchor only. Having every expected part, or having no errors, "
+    "is not enough.\n"
+)
+
 REGISTRY: dict[str, PromptTemplate] = {
     "v1_basic": PromptTemplate(
         version="v1_basic",
@@ -158,9 +194,19 @@ REGISTRY: dict[str, PromptTemplate] = {
             "requires per-criterion justification quoting the submission."
         ),
     ),
+    "v3_stricter_anchors": PromptTemplate(
+        version="v3_stricter_anchors",
+        system=V2_SYSTEM,
+        user_template=V3_USER,
+        description=(
+            "v2 with a level below full marks for organization and mechanics, and an explicit "
+            "list of the criteria to return."
+        ),
+        anchor_library=STRICTER_ANCHORS,
+    ),
 }
 
-ANCHORED_VERSIONS = {"v2_criterion_anchored"}
+ANCHORED_VERSIONS = {"v2_criterion_anchored", "v3_stricter_anchors"}
 
 
 def get_prompt(version: str) -> PromptTemplate:

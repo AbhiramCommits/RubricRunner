@@ -129,20 +129,6 @@ jobs:
   eval:
     name: Eval harness
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: rubricrunner
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -154,12 +140,10 @@ jobs:
         run: |
           python -m venv api/.venv
           api/.venv/bin/pip install -r api/requirements.txt
-      - name: Migrate and seed demo data
-        run: |
-          make migrate
-          make seed
       - name: Run offline eval
-        run: PYTHONPATH=api api/.venv/bin/python eval/run_eval.py --prompt-versions v1_basic,v2_criterion_anchored
+        run: PYTHONPATH=api api/.venv/bin/python eval/run_eval.py
+      - name: Results are the committed ones
+        run: git diff --exit-code eval/results
       - name: Upload eval results
         uses: actions/upload-artifact@v4
         with:

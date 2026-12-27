@@ -227,3 +227,26 @@ def test_mock_provider_is_deterministic_and_rubric_only(
         )
         assert first.result.model_dump() == second.result.model_dump()
         assert {item.criterion_name for item in first.result.criteria} == set(CRITERIA)
+
+
+def test_v3_names_the_criteria_and_keeps_rejected_outputs() -> None:
+    class Criterion:
+        def __init__(self, name: str, max_points: float) -> None:
+            self.name, self.max_points, self.description = name, max_points, "text"
+
+    criteria = [Criterion("Thesis", 5), Criterion("Organization", 5)]
+
+    def answer(*names: str) -> str:
+        items = [
+            {"criterion_name": n, "points": 3, "confidence": 0.9, "justification": "x"} for n in names
+        ]
+        return json.dumps({"criteria": items, "summary_comment": "ok"})
+
+    provider = ScriptedProvider(
+        [answer("Thesis", "Thesis", "Organization"), answer("Thesis", "Organization")]
+    )
+    outcome = run_grading(provider, "t", "p", "essay", criteria, "v3_stricter_anchors")
+    assert outcome.attempts == 2 and outcome.needed_retry
+    assert "Duplicate criterion 'Thesis'" in outcome.rejections[0]
+    assert "in this order: Thesis, Organization." in provider.calls[0]
+    assert '"points": 3.0' in provider.calls[0]  # the level v2 does not have

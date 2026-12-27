@@ -12,7 +12,7 @@ from typing import Any
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
-from app.grading.prompts import CriterionLike, get_prompt
+from app.grading.prompts import ANCHORED_VERSIONS, CriterionLike, get_prompt
 from app.grading.providers import LLMProvider
 from app.grading.schema import GradeResult
 from app.models import Assignment, CriterionScore, FeedbackVersion, Submission
@@ -43,6 +43,7 @@ class GradeOutcome:
     attempts: int
     needed_retry: bool
     raw_text: str
+    rejections: tuple[str, ...] = ()
 
 
 def extract_json(text: str) -> dict[str, Any]:
@@ -82,7 +83,7 @@ def run_grading(
 ) -> GradeOutcome:
     """Pure grading path (no database writes) used by production and eval."""
     template = get_prompt(prompt_version)
-    anchored = prompt_version.endswith("criterion_anchored")
+    anchored = prompt_version in ANCHORED_VERSIONS
     base_prompt = template.render(
         assignment_title=assignment_title,
         prompt_text=prompt_text,
@@ -91,7 +92,7 @@ def run_grading(
         anchored=anchored,
     )
 
-    needed_retry = False
+    rejections: list[str] = []
     last_error = ""
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = base_prompt if attempt == 1 else base_prompt + REPAIR_INSTRUCTION.format(
@@ -102,7 +103,7 @@ def run_grading(
             result = parse_grade_result(raw_text, criteria)
         except (ValidationError, ValueError) as exc:
             last_error = str(exc)
-            needed_retry = True
+            rejections.append(last_error[:600])
             logger.warning(
                 "grading attempt %d/%d rejected for prompt %s: %s",
                 attempt,
@@ -114,8 +115,9 @@ def run_grading(
         return GradeOutcome(
             result=result,
             attempts=attempt,
-            needed_retry=needed_retry,
+            needed_retry=bool(rejections),
             raw_text=raw_text,
+            rejections=tuple(rejections),
         )
 
     raise GradingError(

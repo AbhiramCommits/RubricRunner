@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     anthropic_model: str = "claude-sonnet-4-5"
     openai_model: str = "gpt-4o"
+    deepseek_api_key: str = ""
+    deepseek_model: str = "deepseek-flash"
     api_base_url: str = "http://localhost:8000"
 
     # Batch grading worker pool size.
