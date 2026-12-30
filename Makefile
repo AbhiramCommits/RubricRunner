@@ -40,6 +40,7 @@ test-e2e:
 
 eval:
 	PYTHONPATH=api api/.venv/bin/python eval/run_eval.py
+	api/.venv/bin/python eval/compare_human.py
 
 api-openapi:
 	cd api && .venv/bin/python -c "import json; from app.main import app; print(json.dumps(app.openapi(), indent=2))" > ../openapi.json

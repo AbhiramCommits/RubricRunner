@@ -1,0 +1,77 @@
+{
+  "labels": "Scored by the repository owner on a page that showed the essays in random order, without student names or other scores.",
+  "scores": {
+    "S01": {
+      "Thesis": 5,
+      "Evidence": 9,
+      "Organization": 5,
+      "Mechanics": 5
+    },
+    "S02": {
+      "Thesis": 5,
+      "Evidence": 8,
+      "Organization": 5,
+      "Mechanics": 5
+    },
+    "S04": {
+      "Thesis": 5,
+      "Evidence": 8,
+      "Organization": 5,
+      "Mechanics": 5
+    },
+    "S06": {
+      "Thesis": 4,
+      "Evidence": 6,
+      "Organization": 5,
+      "Mechanics": 4
+    },
+    "S08": {
+      "Thesis": 4,
+      "Evidence": 4,
+      "Organization": 4,
+      "Mechanics": 4
+    },
+    "S10": {
+      "Thesis": 3,
+      "Evidence": 3,
+      "Organization": 4,
+      "Mechanics": 3
+    },
+    "S12": {
+      "Thesis": 2,
+      "Evidence": 2,
+      "Organization": 3,
+      "Mechanics": 3
+    },
+    "S14": {
+      "Thesis": 2,
+      "Evidence": 2,
+      "Organization": 3,
+      "Mechanics": 3
+    },
+    "S16": {
+      "Thesis": 3,
+      "Evidence": 1,
+      "Organization": 1,
+      "Mechanics": 4
+    },
+    "S17": {
+      "Thesis": 0,
+      "Evidence": 0,
+      "Organization": 2,
+      "Mechanics": 4
+    },
+    "S19": {
+      "Thesis": 4,
+      "Evidence": 3,
+      "Organization": 4,
+      "Mechanics": 4
+    },
+    "S21": {
+      "Thesis": 4,
+      "Evidence": 9,
+      "Organization": 5,
+      "Mechanics": 5
+    }
+  }
+}

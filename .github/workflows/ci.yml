@@ -141,7 +141,9 @@ jobs:
           python -m venv api/.venv
           api/.venv/bin/pip install -r api/requirements.txt
       - name: Run offline eval
-        run: PYTHONPATH=api api/.venv/bin/python eval/run_eval.py
+        run: |
+          PYTHONPATH=api api/.venv/bin/python eval/run_eval.py
+          api/.venv/bin/python eval/compare_human.py
       - name: Results are the committed ones
         run: git diff --exit-code eval/results
       - name: Upload eval results

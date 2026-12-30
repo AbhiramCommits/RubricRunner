@@ -8,8 +8,38 @@ The model runs on DeepSeek's API. Everything else runs on a laptop.
 
 ## Results
 
-I graded 12 essays with `deepseek-flash`, three times per prompt version. **An AI model wrote the reference scores,
-not a teacher.** So these tables show how closely two models agree. They do not show how good the grades are.
+I graded 12 essays with `deepseek-flash`, three times per prompt version, and compared the grades with two references.
+
+### Compared with my own scores
+
+I scored the 12 essays myself, in random order, on a page that showed no names and no other scores.
+
+| Scored by | Graded | Criterion error | Total error | Total bias | Spearman |
+|---|---|---|---|---|---|
+| AI reference | 12 | 0.69 | 1.25 | -1.08 | 0.984 |
+| `v1_basic` | 36 | 0.40 | 1.35 | +1.26 | 0.992 |
+| `v2_criterion_anchored` | 36 | 0.45 | 0.96 | +0.18 | 0.984 |
+| `v3_stricter_anchors` | 36 | 0.65 | 1.42 | -1.31 | 0.981 |
+
+Errors are in points. A total has 25 points, and a positive bias means more generous than I was. Spearman compares the
+order of the essays, and 1 is the same order.
+
+`v2_criterion_anchored` came closest to my totals, and the app uses it by default. `v1_basic` is slightly closer per
+criterion, but its errors add up because it is almost always too generous. I had written v3 to fix disagreements with
+the AI reference below. That reference is stricter than I am, so v3 moved closer to it and further from me.
+
+Mean error per criterion (Evidence has 10 points, the others 5):
+
+| Scored by | Thesis | Evidence | Organization | Mechanics |
+|---|---|---|---|---|
+| AI reference | 0.58 | 0.75 | 0.92 | 0.50 |
+| `v1_basic` | 0.43 | 0.44 | 0.31 | 0.42 |
+| `v2_criterion_anchored` | 0.50 | 0.43 | 0.50 | 0.39 |
+| `v3_stricter_anchors` | 0.50 | 0.42 | 0.83 | 0.83 |
+
+### Compared with an AI reference
+
+An AI model wrote this reference, so the table shows how closely two models agree.
 
 | Prompt | Graded | Criterion error | Total error | Total bias | Spearman | Rejected outputs | Scores that changed between repeats | Sent to review | Sent to review and off by more than 1 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -17,10 +47,7 @@ not a teacher.** So these tables show how closely two models agree. They do not 
 | `v2_criterion_anchored` | 36 | 0.86 | 1.71 | +1.26 | 0.975 | 9 of 45 | 4 of 48 | 25% | 0% |
 | `v3_stricter_anchors` | 36 | 0.64 | 1.28 | -0.22 | 0.983 | 1 of 37 | 8 of 48 | 14% | 0% |
 
-Errors are in points. A total has 25 points, and a positive bias means the model is more generous than the reference.
-Spearman compares the order of the essays, and 1 is the same order.
-
-Mean error per criterion (Evidence has 10 points, the others 5):
+Mean error per criterion:
 
 | Prompt | Thesis | Evidence | Organization | Mechanics |
 |---|---|---|---|---|
@@ -34,8 +61,9 @@ Mean error per criterion (Evidence has 10 points, the others 5):
 | `v2_criterion_anchored` | 2.5 s | 8.7 s | $0.44 |
 | `v3_stricter_anchors` | 2.5 s | 4.4 s | $0.41 |
 
-The model puts the essays in almost the same order as the reference with every prompt. What changes is how strict it
-is. The files in `eval/results/deepseek-flash/` hold every score, reason and rejected output.
+With every prompt, the model puts the essays in almost the same order as both references. What changes is how strict it
+is. The files in `eval/results/deepseek-flash/` hold every score, reason and rejected output, and `eval/data/` holds
+both references.
 
 ### Where the model and the reference disagreed
 
@@ -66,7 +94,7 @@ Validated:
 - Grading, editing, publishing and the history page, by one browser test in CI. It uses the mock provider.
 
 Not validated:
-- Agreement with real teachers.
+- Agreement with a teacher. My scores are one person's opinion.
 - Claude and OpenAI models. The code supports them, but I have not run them.
 - Other assignments or rubrics.
 
@@ -128,15 +156,15 @@ and add its API key.
 ```bash
 make test        # needs PostgreSQL
 make test-e2e    # browser test
-make eval        # mock evaluation, no key or database
+make eval        # mock evaluation and the comparison with my scores, no key or database
 make eval-live   # DeepSeek evaluation, needs DEEPSEEK_API_KEY
 ```
 
 ## Limitations
 
-- Twelve made-up essays on one topic, scored by an AI model, are a small test.
-- The model reports high confidence even when it is wrong. With v3, the essays sent to review were not the ones with
-  the largest errors.
+- Twelve made-up essays on one topic, scored by one person and one AI model, are a small test.
+- The review rules miss bad grades. With v2, 4 of 36 grades were more than 2 points from mine, and none of
+  them was sent to review.
 - The queue runs inside the API process, so it does not spread over several servers.
 - There is no login. The demo trusts whoever opens it.
 - `web/lib/types.ts` is copied from the API schema by hand and can go out of date.
